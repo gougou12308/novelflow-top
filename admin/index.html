@@ -1,0 +1,1554 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <!-- v2.5.1 - Fix book card code/link display + XSS escape + rename to Promotion Earnings - 2026-07-06 -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NovelFlow Admin</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#f5f5f5;--white:#fff;--border:#eee;--text:#222;--dim:#999;--light:#666;
+  --yellow:#FFC300;--yellow-light:#FFF8E1;--orange:#FF6B35;--green:#00C853;--green-light:#E8F5E9;
+  --blue:#2979FF;--blue-light:#E3F2FD;--red:#FF3D00;--red-light:#FFEBEE;
+  --radius:14px;--shadow:0 2px 12px rgba(0,0,0,.06);
+}
+body{font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Helvetica Neue',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;-webkit-font-smoothing:antialiased}
+#mainApp{padding-left:238px}.app-sidebar{position:fixed;left:0;top:0;bottom:0;width:238px;padding:22px 14px;background:#111827;color:#cbd5e1;z-index:80;display:flex;flex-direction:column;border-right:1px solid rgba(255,255,255,.06)}.sidebar-brand{display:flex;align-items:center;gap:10px;padding:0 10px 28px;color:#fff}.sidebar-mark{width:30px;height:30px;border-radius:8px;background:#fbbf24;color:#111827;display:flex;align-items:center;justify-content:center;font-weight:900}.sidebar-brand strong{font-size:16px}.sidebar-brand small{display:block;font-size:10px;color:#94a3b8;margin-top:2px}.sidebar-label{font-size:10px;letter-spacing:.6px;color:#64748b;padding:0 10px;margin:14px 0 7px}.sidebar-nav{display:flex;flex-direction:column;gap:4px}.sidebar-nav button{width:100%;display:flex;align-items:center;gap:10px;padding:10px;border:0;border-radius:7px;color:#cbd5e1;background:transparent;text-align:left;font-size:13px;font-weight:600;cursor:pointer}.sidebar-nav button:hover,.sidebar-nav button.active{background:#1f2937;color:#fff}.sidebar-nav .nav-icon{width:18px;text-align:center;color:#fbbf24}.sidebar-spacer{flex:1}.sidebar-footer{padding:12px 10px;border-top:1px solid rgba(255,255,255,.08);font-size:11px;color:#94a3b8}.sidebar-health{display:flex;align-items:center;gap:6px;margin-top:6px;color:#86efac}.sidebar-health i{width:6px;height:6px;border-radius:50%;background:#22c55e;display:inline-block}.page-heading{display:flex;flex-direction:column;gap:2px}.page-heading h1{font-size:17px;line-height:1.2}.page-heading p{font-size:11px;color:var(--dim)}.topbar{min-height:72px;padding:12px 28px}.topbar-left{gap:16px}.topbar-logo{display:none}.global-search{width:220px;padding:8px 11px;border:1px solid var(--border);border-radius:8px;background:#fafafa;font-size:12px;outline:none}.global-search:focus{border-color:#fbbf24;background:#fff}.topbar-actions{gap:7px}.topbar-actions #clock{font-variant-numeric:tabular-nums}.dashboard-section{scroll-margin-top:92px}.insight-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:18px;margin:0 28px 20px}.insight-panel{background:#fff;border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 20px}.insight-panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.insight-panel h3{font-size:14px}.insight-panel small{font-size:11px;color:var(--dim)}.top-performer-list{display:flex;flex-direction:column;gap:12px}.performer-row{display:grid;grid-template-columns:30px minmax(90px,1fr) minmax(100px,2fr) 70px;align-items:center;gap:10px;font-size:12px}.performer-rank{color:#9ca3af;font-weight:800}.performer-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700}.performer-bar{height:8px;background:#f1f5f9;border-radius:10px;overflow:hidden}.performer-bar span{height:100%;display:block;border-radius:inherit;background:#2563eb}.performer-value{text-align:right;font-weight:800;color:#166534}.wallet-viz{display:grid;grid-template-columns:132px 1fr;gap:18px;align-items:center}.wallet-ring{width:132px;height:132px;border-radius:50%;position:relative;background:conic-gradient(#16a34a 0 45%,#fbbf24 45% 62%,#2563eb 62% 100%)}.wallet-ring:after{content:'';position:absolute;inset:25px;background:#fff;border-radius:50%}.wallet-center{position:absolute;z-index:1;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;font-size:11px;color:var(--dim)}.wallet-center strong{font-size:18px;color:var(--text)}.wallet-breakdown{display:flex;flex-direction:column;gap:10px}.wallet-line{display:flex;justify-content:space-between;font-size:12px}.wallet-line span:first-child{color:var(--dim)}.wallet-dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:6px}.o-card{min-height:125px;border:1px solid #edf0f4;box-shadow:none;padding:17px}.o-card:hover{transform:none;box-shadow:0 4px 16px rgba(15,23,42,.08)}.o-card .icon{font-size:20px;opacity:1;color:inherit}.o-card .val{font-size:24px}.o-card .delta{font-size:11px;margin-top:6px;color:#64748b}.spark{position:absolute;right:14px;bottom:12px;width:74px;height:26px;opacity:.9}.monitor-section{border:1px solid #edf0f4;box-shadow:none}.monitor-head{padding:18px 22px}.monitor-layout{grid-template-columns:minmax(0,2.1fr) minmax(260px,.9fr)}.metric-tabs{display:flex;gap:5px}.metric-tab{padding:5px 8px;border:1px solid var(--border);border-radius:6px;background:#fff;font-size:11px;color:var(--light);cursor:pointer}.metric-tab.active{background:#111827;color:#fff;border-color:#111827}.monitor-chart-wrap{position:relative}.chart-stat{position:absolute;top:10px;right:12px;font-size:12px;font-weight:800;color:#111827}.table-wrap{border:1px solid #edf0f4;box-shadow:none}.table-header{gap:12px}.table-header h3:before{content:'用户收益';display:block;font-size:11px;color:var(--dim);font-weight:500;margin-bottom:3px}.table-header h3{font-size:15px}.user-progress{height:5px;border-radius:8px;background:#eef2f7;margin-top:5px;overflow:hidden}.user-progress span{display:block;height:100%;background:#2563eb;border-radius:inherit}.health-chip{font-size:10px;padding:3px 7px;border-radius:10px;font-weight:700;background:#e8f5e9;color:#00833a}.health-chip.watch{background:#fff8e1;color:#b45309}
+.mobile-menu-btn,.sidebar-overlay{display:none}
+
+/* Login */
+#loginWrap{display:none;position:fixed;inset:0;background:linear-gradient(135deg,#FFC300 0%,#FF6B35 100%);z-index:999;justify-content:center;align-items:center}
+#loginWrap.show{display:flex}
+.login-box{background:var(--white);padding:48px 36px;border-radius:20px;width:380px;text-align:center;box-shadow:0 8px 32px rgba(0,0,0,.12)}
+.login-logo{font-size:32px;margin-bottom:8px}
+.login-box h2{margin-bottom:6px;font-size:22px;font-weight:700;color:var(--text)}
+.login-box .sub{font-size:13px;color:var(--dim);margin-bottom:28px}
+.login-box input{width:100%;padding:14px 16px;margin:8px 0;border:1.5px solid var(--border);border-radius:10px;background:#FAFAFA;color:var(--text);font-size:15px;outline:none;transition:border .2s}
+.login-box input:focus{border-color:var(--yellow);background:var(--white)}
+.login-box button{width:100%;padding:14px;margin-top:16px;border:none;border-radius:10px;background:linear-gradient(135deg,#FFC300,#FF9500);color:#000;font-size:16px;font-weight:700;cursor:pointer;transition:transform .1s,box-shadow .2s;box-shadow:0 4px 16px rgba(255,195,0,.3)}
+.login-box button:active{transform:scale(.98)}
+#loginErr{color:var(--red);font-size:13px;margin-top:10px}
+
+/* Top bar */
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:14px 28px;background:var(--white);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:50}
+.topbar-left{display:flex;align-items:center;gap:12px}
+.topbar-logo{font-size:20px;font-weight:800;background:linear-gradient(135deg,#FFC300,#FF6B35);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.topbar-actions{display:flex;gap:8px;align-items:center}
+.topbar-actions span{color:var(--dim);font-size:13px}
+.tbtn{padding:7px 16px;border:none;border-radius:8px;font-size:13px;cursor:pointer;font-weight:600;transition:all .15s}
+.tbtn-ghost{background:transparent;color:var(--light);border:1.5px solid var(--border)}
+.tbtn-ghost:hover{background:#f0f0f0}
+.tbtn-warm{background:var(--yellow-light);color:#B8860B;border:1.5px solid #FFE082}
+.tbtn-warm:hover{background:#FFE082}
+.tbtn-danger{background:var(--red-light);color:var(--red);border:1.5px solid #FFCDD2}
+.tbtn-danger:hover{background:#FFCDD2}
+
+.tbtn-primary{background:#111827;color:#fff;border:1.5px solid #111827}
+.tbtn-primary:hover{background:#374151}
+.user-preview-overlay{display:none;position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:240;align-items:center;justify-content:center;padding:24px;backdrop-filter:blur(4px)}
+.user-preview-overlay.show{display:flex}
+.user-preview-shell{width:min(1120px,100%);max-height:calc(100vh - 48px);overflow:auto;background:#f8fafc;border-radius:18px;box-shadow:0 24px 80px rgba(15,23,42,.35)}
+.user-preview-head{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;padding:22px 26px;background:linear-gradient(135deg,#0f172a,#1e293b);color:#fff;border-radius:18px 18px 0 0}
+.user-preview-head h2{font-size:20px;margin-top:2px}
+.user-preview-head p{font-size:11px;color:#cbd5e1;margin-top:5px}
+.user-preview-kicker{font-size:10px;letter-spacing:.8px;text-transform:uppercase;color:#fbbf24;font-weight:800}
+.user-preview-body{padding:20px 22px 26px}
+.user-preview-hero{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.user-preview-stat{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:14px}
+.user-preview-stat.primary{background:linear-gradient(135deg,#ecfdf5,#fff);border-color:#86efac}
+.user-preview-stat span{display:block;color:#64748b;font-size:10px}
+.user-preview-stat strong{display:block;font-size:20px;margin-top:4px}
+.user-preview-stat small{display:block;color:#94a3b8;font-size:9px;margin-top:4px}
+.user-preview-metrics{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:12px}
+.up-metric{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:10px;text-align:center}
+.up-metric strong{display:block;font-size:14px}
+.up-metric span{display:block;color:#64748b;font-size:9px;margin-top:3px}
+.user-preview-section{background:#fff;border:1px solid #e2e8f0;border-radius:14px;margin-top:14px;padding:14px}
+.user-preview-section-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #f1f5f9;padding-bottom:10px;margin-bottom:10px}
+.user-preview-section-head h3{font-size:13px}
+.user-preview-section-head span{font-size:10px;color:#94a3b8}
+.user-preview-chart{display:flex;align-items:flex-end;gap:4px;height:140px;padding:8px 4px 0}
+.up-bar-wrap{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px}
+.up-bar{width:100%;max-width:28px;border-radius:4px 4px 0 0;background:linear-gradient(180deg,#22c55e,#86efac);min-height:4px}
+.up-bar-wrap span{font-size:8px;color:#94a3b8;transform:rotate(-45deg);white-space:nowrap}
+.up-table{width:100%;border-collapse:collapse}
+.up-table th,.up-table td{padding:8px 6px;border-bottom:1px solid #f1f5f9;font-size:11px;text-align:left}
+.up-table th{color:#94a3b8;font-weight:600}
+.up-book{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:10px 2px;border-bottom:1px solid #f1f5f9;align-items:center}
+.up-book-title{font-size:12px;font-weight:700}
+.up-book-sub{font-size:10px;color:#94a3b8;margin-top:2px}
+.up-book-money{font-size:13px;font-weight:800;color:#16a34a;text-align:right}
+.up-book-money span{display:block;font-size:9px;color:#94a3b8;font-weight:500;margin-top:2px}
+.up-empty{padding:20px;text-align:center;color:#94a3b8;font-size:11px}
+@media(max-width:800px){.user-preview-overlay{padding:10px}.user-preview-shell{max-height:calc(100vh - 20px)}.user-preview-hero{grid-template-columns:repeat(2,1fr)}.user-preview-metrics{grid-template-columns:repeat(3,1fr)}.user-preview-head{padding:16px}.user-preview-body{padding:14px}}
+
+/* Overview cards */
+.overview{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;padding:20px 28px}
+.o-card{background:var(--white);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);position:relative;overflow:hidden;transition:transform .15s}
+.o-card:hover{transform:translateY(-2px);box-shadow:0 4px 20px rgba(0,0,0,.08)}
+.o-card .icon{position:absolute;top:16px;right:16px;font-size:28px;opacity:.15}
+.o-card .val{font-size:26px;font-weight:800;margin-bottom:4px;letter-spacing:-0.5px}
+.o-card .lbl{font-size:12px;color:var(--dim);font-weight:500}
+.c-yellow .val{color:#E6A800}.c-yellow .icon{color:#FFC300}
+.c-green .val{color:#00A843}.c-green .icon{color:#00C853}
+.c-blue .val{color:#1565C0}.c-blue .icon{color:#2979FF}
+.c-orange .val{color:#E65100}.c-orange .icon{color:#FF6B35}
+.c-purple .val{color:#6A1B9A}.c-purple .icon{color:#AB47BC}
+
+/* Main content */
+.main-content{padding:0 28px 28px}
+.table-wrap{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.table-header{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:1px solid var(--border)}
+.table-header h3{font-size:16px;font-weight:700}
+.search-box{padding:9px 16px;border:1.5px solid var(--border);border-radius:10px;background:#FAFAFA;color:var(--text);font-size:13px;width:220px;outline:none;transition:border .2s}
+.search-box:focus{border-color:var(--yellow);background:var(--white)}
+table{width:100%;border-collapse:collapse}
+thead{background:#FAFAFA}
+th{padding:12px 16px;text-align:left;font-size:12px;color:var(--dim);font-weight:600;letter-spacing:.3px;border-bottom:1.5px solid var(--border);cursor:pointer;user-select:none;transition:color .15s}
+th:hover{color:var(--text)}
+th .arrow{font-size:10px;margin-left:4px}
+td{padding:14px 16px;border-bottom:1px solid #F5F5F5;font-size:14px}
+tr{cursor:pointer;transition:background .12s}
+tr:hover{background:#FFFDE7}
+tr.selected{background:var(--yellow-light)}
+.user-cell{display:flex;align-items:center;gap:10px}
+.avatar{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:#fff;flex-shrink:0}
+.income-val{font-weight:700;font-size:15px;color:#00A843}
+.link-count{color:var(--dim);font-size:13px}
+
+/* Detail panel */
+#detailOverlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.3);z-index:100;backdrop-filter:blur(2px)}
+#detailOverlay.show{display:block}
+#detailPanel{position:fixed;right:0;top:0;bottom:0;width:660px;background:var(--white);z-index:101;transform:translateX(100%);transition:transform .3s cubic-bezier(.4,0,.2,1);overflow-y:auto;box-shadow:-4px 0 24px rgba(0,0,0,.08)}
+#detailPanel.show{transform:translateX(0)}
+.daily-income{margin:0 28px 20px;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:#fff}
+.daily-income-head{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:#fafafa;border-bottom:1px solid var(--border)}
+.daily-income-head h4{font-size:13px}.daily-income-head small{color:var(--dim);font-size:11px}
+.daily-income-table{width:100%;border-collapse:collapse}.daily-income-table th,.daily-income-table td{padding:8px 10px;font-size:11px;text-align:right;border-bottom:1px solid #f1f1f1}.daily-income-table th:first-child,.daily-income-table td:first-child{text-align:left}.daily-income-table th{color:var(--dim);font-weight:600}.daily-income-table td:nth-child(2){font-weight:700;color:#00833a}
+.detail-header{display:flex;justify-content:space-between;align-items:center;padding:22px 28px;border-bottom:1px solid var(--border);background:linear-gradient(135deg,var(--yellow-light),#fff)}
+.detail-header h2{font-size:20px;font-weight:700}
+.close-btn{width:34px;height:34px;border-radius:10px;border:1.5px solid var(--border);background:var(--white);color:var(--text);font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.close-btn:hover{background:#f0f0f0}
+.detail-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:22px 28px}
+.metric-group{grid-column:1/-1;display:flex;align-items:center;gap:8px;margin:3px 0 -3px;font-size:11px;font-weight:700;color:#64748b;text-transform:uppercase}
+.metric-group:after{content:'';height:1px;background:#e5e7eb;flex:1}
+.dm{background:#FAFAFA;border-radius:12px;padding:16px;text-align:center;transition:background .15s}
+.dm:hover{background:#F5F5F5}
+.dm .v{font-size:24px;font-weight:800;letter-spacing:-0.5px}
+.dm .l{font-size:11px;color:var(--dim);margin-top:4px;font-weight:500}
+.dm .hint{font-size:10px;color:#94a3b8;margin-top:5px;line-height:1.35}
+.detail-chart{margin:0 28px 18px;background:#FAFAFA;border-radius:12px;padding:18px}
+.detail-chart h4{font-size:13px;color:var(--dim);margin-bottom:14px;font-weight:600}
+.book-list{padding:0 28px 28px}
+.book-list>h4{font-size:13px;color:var(--dim);margin-bottom:12px;font-weight:600}
+.book-item{display:flex;align-items:center;gap:12px;padding:14px;background:#FAFAFA;border-radius:12px;margin-bottom:8px;transition:background .12s}
+.book-item:hover{background:#F0F0F0}
+.book-cover{width:40px;height:56px;border-radius:6px;object-fit:cover;background:#E0E0E0}
+.book-info{flex:1;min-width:0}
+.book-title{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.book-code{font-size:12px;color:var(--dim);margin-top:2px}
+.book-stats{text-align:right;font-size:13px}
+.book-stats .bi{color:#00A843;font-weight:700;font-size:15px}
+.book-stats .bv{color:var(--dim);font-size:12px;margin-top:2px}
+
+/* Loading */
+.loading-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:100px 0;gap:16px}
+.spinner{width:44px;height:44px;border:3px solid var(--border);border-top-color:var(--yellow);border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading-wrap .msg{color:var(--dim);font-size:14px}
+
+/* Modal */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.3);z-index:200;justify-content:center;align-items:center;backdrop-filter:blur(2px)}
+.modal-overlay.show{display:flex}
+.modal-box{background:var(--white);border-radius:20px;padding:28px;max-width:600px;width:90%;max-height:80vh;overflow-y:auto;box-shadow:0 8px 32px rgba(0,0,0,.12)}
+.modal-box h3{margin-bottom:18px;font-size:18px;font-weight:700}
+.modal-close{float:right;background:none;border:none;color:var(--dim);font-size:20px;cursor:pointer;padding:4px}
+.modal-close:hover{color:var(--text)}
+.anon-table{width:100%;border-collapse:collapse}
+.anon-table th,.anon-table td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--border);font-size:13px}
+.anon-table th{color:var(--dim);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.3px;background:#FAFAFA}
+.assign-sel{padding:7px 12px;border-radius:8px;background:#FAFAFA;color:var(--text);border:1.5px solid var(--border);font-size:13px;outline:none}
+.btn-sm{padding:7px 14px;border:none;border-radius:8px;font-size:13px;cursor:pointer;color:#000;font-weight:600;background:var(--yellow)}
+
+/* Toast */
+.toast{position:fixed;bottom:28px;right:28px;padding:14px 22px;border-radius:12px;color:#fff;font-size:14px;z-index:300;animation:toastIn .3s;font-weight:500;box-shadow:0 4px 16px rgba(0,0,0,.15)}
+.toast-success{background:var(--green)}.toast-error{background:var(--red)}
+@keyframes toastIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+/* Withdrawals Modal */
+.wd-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:200;backdrop-filter:blur(2px)}
+.wd-overlay.show{display:block}
+.wd-modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(920px,94vw);max-height:88vh;background:var(--white);border-radius:18px;z-index:201;box-shadow:0 12px 48px rgba(0,0,0,.2);display:flex;flex-direction:column;overflow:hidden}
+.wd-head{display:flex;justify-content:space-between;align-items:center;padding:20px 26px;border-bottom:1px solid var(--border);background:linear-gradient(135deg,#FFF8E1,#fff)}
+.wd-head h2{font-size:19px;font-weight:700}
+.wd-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:16px 26px;border-bottom:1px solid var(--border);background:#FAFAFA}
+.wds{text-align:center;padding:10px;border-radius:10px;background:#fff;border:1px solid var(--border)}
+.wds .v{font-size:18px;font-weight:800}
+.wds .l{font-size:11px;color:var(--dim);margin-top:2px}
+.wds.pending .v{color:#E6A800}
+.wds.approved .v{color:#00A843}
+.wds.rejected .v{color:#D32F2F}
+.wds.total .v{color:#1565C0}
+.wd-tabs{display:flex;gap:6px;padding:14px 26px 0;border-bottom:1px solid var(--border)}
+.wd-tab{padding:8px 16px;border-radius:8px 8px 0 0;font-size:13px;font-weight:600;cursor:pointer;border:1px solid transparent;border-bottom:none;color:var(--dim);transition:all .15s}
+.wd-tab.active{background:var(--white);color:var(--text);border-color:var(--border);margin-bottom:-1px}
+.wd-list{flex:1;overflow-y:auto;padding:10px 26px 20px}
+.wd-row{display:grid;grid-template-columns:1fr 110px 160px 110px 180px;gap:12px;align-items:center;padding:14px 16px;border-radius:12px;margin-bottom:8px;background:#FAFAFA;border:1px solid transparent;transition:all .12s}
+.wd-row:hover{background:#FFFDE7;border-color:#FFE082}
+.wd-row .u{font-weight:700;font-size:14px}
+.wd-row .u small{display:block;font-weight:400;color:var(--dim);font-size:11px;margin-top:2px}
+.wd-row .amt{font-weight:800;font-size:17px;color:#00A843}
+.wd-row .amt small{display:block;font-weight:400;color:var(--dim);font-size:10px}
+.wd-row .acct{font-size:12px;color:var(--light);word-break:break-all}
+.wd-row .when{font-size:11px;color:var(--dim)}
+.wd-status{display:inline-block;padding:3px 10px;border-radius:6px;font-size:11px;font-weight:700;text-transform:uppercase}
+.wd-status.pending{background:var(--yellow-light);color:#B8860B}
+.wd-status.approved{background:var(--green-light);color:#00A843}
+.wd-status.rejected{background:var(--red-light);color:#D32F2F}
+.wd-actions{display:flex;gap:6px}
+.wd-btn{padding:7px 14px;border:none;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;transition:all .12s}
+.wd-btn-ok{background:var(--green);color:#fff}
+.wd-btn-ok:hover{background:#00A843}
+.wd-btn-no{background:var(--red);color:#fff}
+.wd-btn-no:hover{background:#D32F2F}
+.wd-btn-note{background:var(--border);color:var(--text)}
+.wd-empty{text-align:center;padding:60px 20px;color:var(--dim);font-size:14px}
+.feature-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:220;backdrop-filter:blur(2px)}
+.feature-overlay.show{display:flex;align-items:center;justify-content:center}
+.feature-modal{width:min(980px,94vw);max-height:88vh;background:#fff;border-radius:18px;box-shadow:0 12px 48px rgba(0,0,0,.2);overflow:hidden;display:flex;flex-direction:column}
+.feature-head{display:flex;justify-content:space-between;align-items:center;padding:20px 26px;border-bottom:1px solid var(--border);background:linear-gradient(135deg,#FFF8E1,#fff)}
+.feature-head h2{font-size:19px}.feature-body{padding:18px 26px;overflow:auto}.feature-toolbar{display:flex;gap:8px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+.feature-tab{padding:8px 14px;border:1px solid var(--border);border-radius:8px;background:#fafafa;color:var(--light);font-size:12px;font-weight:700;cursor:pointer}.feature-tab.active{background:var(--yellow-light);border-color:#FFE082;color:#8a6500}
+.rank-row{display:grid;grid-template-columns:52px 1.5fr 120px 120px 120px;gap:12px;align-items:center;padding:13px 14px;border-bottom:1px solid #f2f2f2}.rank-row:first-child{background:#FFFDE7;border-radius:10px}.rank-no{font-size:20px;font-weight:800;color:#E6A800;text-align:center}.rank-name{font-weight:700}.rank-value{font-weight:800;color:#00A843}.rank-sub{font-size:11px;color:var(--dim)}
+.code-summary{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:14px}.code-stat{background:#fafafa;border:1px solid var(--border);border-radius:10px;padding:12px;text-align:center}.code-stat .v{font-size:18px;font-weight:800}.code-stat .l{font-size:11px;color:var(--dim);margin-top:3px}.code-table{width:100%;border-collapse:collapse}.code-table th,.code-table td{padding:10px 8px;border-bottom:1px solid #f0f0f0;font-size:12px;text-align:left}.code-table th{color:var(--dim);font-size:11px;background:#fafafa}.code-status{display:inline-block;padding:3px 8px;border-radius:6px;font-size:10px;font-weight:700}.code-status.active{background:var(--green-light);color:#00833a}.code-status.expired{background:#f3f4f6;color:#6b7280}.code-status.unbound{background:var(--red-light);color:#c62828}.edit-income{display:flex;gap:8px;align-items:center;margin:0 28px 18px;padding:12px 14px;background:#FFFDE7;border:1px solid #FFE082;border-radius:10px}.edit-income input{width:130px;padding:8px 10px;border:1px solid #E8D18A;border-radius:7px;font-size:13px}.edit-income button{padding:8px 12px;border:0;border-radius:7px;background:var(--yellow);font-weight:700;cursor:pointer}.edit-income small{color:var(--dim)}
+.monitor-section{display:none;margin:0 28px 20px;background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}.monitor-head{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:18px 22px;border-bottom:1px solid var(--border);flex-wrap:wrap}.monitor-title{display:flex;align-items:center;gap:10px}.monitor-title h3{font-size:16px}.monitor-live{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:#00833a;background:var(--green-light);padding:5px 9px;border-radius:20px}.monitor-live::before{content:'';width:6px;height:6px;background:var(--green);border-radius:50%;box-shadow:0 0 0 3px rgba(0,200,83,.12)}.monitor-controls{display:flex;align-items:center;gap:8px}.monitor-controls select{padding:7px 10px;border:1px solid var(--border);border-radius:8px;font-size:12px;background:#fafafa;color:var(--text)}.monitor-time{font-size:11px;color:var(--dim)}.monitor-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:16px 22px;border-bottom:1px solid var(--border);background:#fcfcfc}.monitor-kpi{padding:12px 14px;border-left:3px solid var(--blue);background:#fff;border-radius:8px}.monitor-kpi.good{border-left-color:var(--green)}.monitor-kpi.warn{border-left-color:#E6A800}.monitor-kpi.bad{border-left-color:var(--red)}.monitor-kpi .v{font-weight:800;font-size:20px}.monitor-kpi .l{font-size:11px;color:var(--dim);margin-top:3px}.monitor-layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(260px,1fr);gap:18px;padding:18px 22px}.monitor-panel{min-width:0}.monitor-panel h4{font-size:13px;margin-bottom:12px}.monitor-chart-wrap{height:230px;background:#fafafa;border:1px solid var(--border);border-radius:10px;padding:8px}.monitor-chart-wrap canvas{width:100%;height:100%;display:block}.monitor-legend{display:flex;gap:14px;margin-top:8px;font-size:11px;color:var(--dim)}.monitor-legend span{display:inline-flex;align-items:center;gap:5px}.monitor-legend i{width:10px;height:3px;display:inline-block;border-radius:2px}.monitor-alerts{display:flex;flex-direction:column;gap:8px}.monitor-alert{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;padding:11px 12px;border-radius:8px;background:#fafafa;border-left:3px solid var(--blue)}.monitor-alert.warning{border-left-color:#E6A800}.monitor-alert.critical{border-left-color:var(--red)}.monitor-alert.ok{border-left-color:var(--green)}.monitor-alert .at{font-size:12px;font-weight:700}.monitor-alert .av{font-size:11px;color:var(--dim);text-align:right;white-space:nowrap}.monitor-footer{display:flex;justify-content:space-between;padding:0 22px 16px;font-size:11px;color:var(--dim)}
+
+.registration-section{margin:0 28px 20px;background:#fff;border:1px solid #edf0f4;border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}.registration-head{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px 22px;border-bottom:1px solid var(--border)}.registration-head h3{font-size:15px}.registration-head p{margin-top:3px;color:var(--dim);font-size:11px}.registration-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:14px 22px;background:#fcfcfc;border-bottom:1px solid var(--border)}.registration-summary div{padding:10px 12px;background:#fff;border:1px solid var(--border);border-radius:7px}.registration-summary strong{display:block;font-size:19px}.registration-summary span{display:block;margin-top:3px;color:var(--dim);font-size:10px}.registration-table-wrap{max-height:520px;overflow:auto}.registration-table{width:100%;border-collapse:collapse}.registration-table th,.registration-table td{padding:11px 10px;border-bottom:1px solid #f1f1f1;font-size:11px;text-align:left;white-space:nowrap}.registration-table th{position:sticky;top:0;z-index:1;background:#fafafa;color:var(--dim);font-weight:700}.registration-table tr[data-registration-user]{cursor:pointer}.registration-table tr[data-registration-user]:hover{background:#f8fafc}.tier-chip{display:inline-block;padding:3px 7px;border-radius:5px;background:#e2e8f0;color:#475569;font-size:9px;font-weight:800}.tier-chip.premium{background:#fff3d6;color:#8a5b00}.tier-chip.standard{background:#e8f5e9;color:#087f3f}.registration-detail{display:none;padding:14px 22px 20px;border-top:1px solid var(--border);background:#fafafa}.registration-detail.show{display:block}.registration-referral-row{display:grid;grid-template-columns:80px minmax(100px,1fr) repeat(3,minmax(80px,.7fr));gap:10px;padding:9px 10px;border-bottom:1px solid #eee;background:#fff;font-size:11px}.registration-empty{padding:24px;text-align:center;color:var(--dim);font-size:12px}
+.registration-tools{padding:14px 22px;border-bottom:1px solid var(--border);background:#fff}.registration-note{font-size:11px;color:var(--dim);line-height:1.55;margin-bottom:10px}.registration-form{display:grid;grid-template-columns:minmax(150px,1fr) minmax(220px,1.25fr) minmax(160px,1fr) auto;gap:8px}.registration-form input{min-width:0;padding:9px 10px;border:1px solid var(--border);border-radius:7px;font-size:12px}.registration-form button:disabled{opacity:.55;cursor:wait}
+
+.topbar-actions button[onclick="openLeaderboard()"],.topbar-actions button[onclick="openEquityCodes()"],.topbar-actions button[onclick="showAnonModal()"],.topbar-actions button[onclick="exportCSV()"]{display:none}
+
+@media(max-width:900px){
+  #mainApp{padding-left:0}.app-sidebar{display:flex;width:min(280px,84vw);transform:translateX(-100%);transition:transform .2s ease;box-shadow:6px 0 24px rgba(0,0,0,.2)}.app-sidebar.open{transform:translateX(0)}.sidebar-overlay.open{display:block;position:fixed;inset:0;background:rgba(15,23,42,.42);z-index:70}.mobile-menu-btn{display:inline-flex;width:36px;height:36px;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:7px;background:#fff;color:#111827;font-size:20px;cursor:pointer}.page-heading p{display:none}.global-search{width:160px}.insight-grid{grid-template-columns:1fr}
+  .overview{grid-template-columns:repeat(3,1fr)}.registration-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.registration-section{margin-left:16px;margin-right:16px}
+  #detailPanel{width:100%}
+}
+@media(max-width:600px){
+  .overview{grid-template-columns:repeat(2,1fr)}
+  .topbar{padding:12px 16px}
+  .overview,.main-content{padding-left:16px;padding-right:16px}
+  .wd-row{grid-template-columns:1fr 1fr;gap:8px}
+  .wd-stats{grid-template-columns:repeat(2,1fr)}
+  .code-summary{grid-template-columns:repeat(2,1fr)}
+  .rank-row{grid-template-columns:36px 1fr 90px}.rank-row .rank-sub:nth-child(n+4){display:none}
+  .monitor-section{margin-left:16px;margin-right:16px}.monitor-kpis{grid-template-columns:repeat(2,1fr);padding:12px}.monitor-layout{grid-template-columns:1fr;padding:14px 12px}.monitor-head{padding:14px 12px}.monitor-footer{padding-left:12px;padding-right:12px}.registration-table th:nth-child(n+6),.registration-table td:nth-child(n+6){display:none}.registration-referral-row{grid-template-columns:70px minmax(100px,1fr) 80px}.registration-referral-row span:nth-child(n+4){display:none}
+  .registration-form{grid-template-columns:1fr}.registration-form button{width:100%}
+  .topbar{align-items:stretch;flex-direction:column;gap:10px}.topbar-left{width:100%;min-width:0;align-items:center}.page-heading h1{font-size:16px;white-space:nowrap}.topbar-actions{display:block;width:100%}.topbar-actions button,.topbar-actions #clock{display:none!important}.global-search{display:block;width:100%}.insight-grid{margin-left:16px;margin-right:16px}.wallet-viz{grid-template-columns:110px 1fr}.wallet-ring{width:110px;height:110px}.performer-row{grid-template-columns:24px minmax(75px,1fr) minmax(70px,1.4fr) 58px}.spark{display:none}
+  .table-wrap th,.table-wrap td{padding:10px 8px;font-size:12px}.table-wrap th:nth-child(4),.table-wrap td:nth-child(4),.table-wrap th:nth-child(5),.table-wrap td:nth-child(5),.table-wrap th:nth-child(6),.table-wrap td:nth-child(6),.table-wrap th:nth-child(7),.table-wrap td:nth-child(7){display:none}.table-header{flex-wrap:wrap}.table-header .search-box{width:170px}.avatar{width:30px;height:30px}
+}
+</style>
+</head>
+<body>
+
+<!-- Login -->
+<div id="loginWrap" class="show">
+  <div class="login-box">
+    <div class="login-logo">🚀</div>
+    <h2>NovelFlow Admin</h2>
+    <div class="sub">KOC 数据管理后台</div>
+    <input id="loginUser" placeholder="用户名" autocomplete="username">
+    <input id="loginPass" type="password" placeholder="密码" autocomplete="current-password">
+    <button onclick="doLogin()">登 录</button>
+    <div id="loginErr"></div>
+  </div>
+</div>
+
+<!-- Main App -->
+<div id="mainApp" style="display:none">
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeAdminMenu()"></div>
+  <aside class="app-sidebar">
+    <div class="sidebar-brand"><div class="sidebar-mark">N</div><div><strong>NovelFlow</strong><small>OPERATIONS ADMIN</small></div></div>
+    <div class="sidebar-label">工作台</div>
+    <nav class="sidebar-nav">
+      <button class="active" onclick="scrollAdminTo('overviewCards',this)"><span class="nav-icon">◫</span>全局概览</button>
+      <button onclick="scrollAdminTo('monitorSection',this)"><span class="nav-icon">⌁</span>运营监控</button>
+      <button onclick="scrollAdminTo('mainContent',this)"><span class="nav-icon">◎</span>用户与收益</button>
+      <button onclick="scrollAdminTo('registrationSection',this);loadRegistrations(false)"><span class="nav-icon">#</span>注册与邀请</button>
+    </nav>
+    <div class="sidebar-label">业务管理</div>
+    <nav class="sidebar-nav">
+      <button onclick="closeAdminMenu();openWithdrawalsModal()"><span class="nav-icon">＄</span>提现审核</button>
+      <button onclick="closeAdminMenu();openEquityCodes()"><span class="nav-icon">◇</span>权益码</button>
+      <button onclick="closeAdminMenu();openLeaderboard()"><span class="nav-icon">↗</span>排行榜</button>
+      <button onclick="closeAdminMenu();showAnonModal()"><span class="nav-icon">?</span>匿名资产</button>
+      <button onclick="closeAdminMenu();exportCSV()"><span class="nav-icon">↓</span>导出 CSV</button>
+      <button onclick="closeAdminMenu();loadAllData()"><span class="nav-icon">↻</span>刷新数据</button>
+      <button onclick="doLogout()"><span class="nav-icon">×</span>退出登录</button>
+    </nav>
+    <div class="sidebar-spacer"></div>
+    <div class="sidebar-footer">数据每 2 分钟刷新<div class="sidebar-health"><i></i><span id="sidebarHealthText">系统监控在线</span></div></div>
+  </aside>
+  <div class="topbar">
+    <div class="topbar-left">
+      <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="打开管理菜单" aria-expanded="false" title="管理菜单" onclick="toggleAdminMenu()">☰</button>
+      <span class="topbar-logo">NovelFlow</span>
+      <div class="page-heading"><h1>全局运营驾驶舱</h1><p>用户、收益、提现与权益码统一监控</p></div>
+    </div>
+    <div class="topbar-actions">
+      <input class="global-search" id="globalSearch" placeholder="搜索 KOC 用户" oninput="syncGlobalSearch()">
+      <span id="clock"></span>
+      <button class="tbtn tbtn-ghost" onclick="openLeaderboard()">动态排行榜</button>
+      <button class="tbtn tbtn-ghost" onclick="openEquityCodes()">权益码使用</button>
+      <button class="tbtn tbtn-warm" onclick="showAnonModal()">👥 Anonymous</button>
+      <button class="tbtn tbtn-ghost" id="wdBtn" onclick="openWithdrawalsModal()" style="position:relative">💵 提现审核<span id="wdBadge" style="display:none;position:absolute;top:-6px;right:-6px;background:#FF3D00;color:#fff;border-radius:10px;padding:1px 6px;font-size:11px;font-weight:700;min-width:18px;text-align:center">0</span></button>
+      <button class="tbtn tbtn-ghost" onclick="exportCSV()">📥 导出CSV</button>
+      <button class="tbtn tbtn-ghost" onclick="loadAllData()">🔄 刷新</button>
+      <button class="tbtn tbtn-danger" onclick="doLogout()">退出</button>
+    </div>
+  </div>
+
+  <!-- Overview -->
+  <div class="overview dashboard-section" id="overviewCards">
+    <div class="o-card c-purple"><div class="icon">👥</div><div class="val" id="oUsers">--</div><div class="lbl">KOC 用户</div></div>
+    <div class="o-card c-purple"><div class="icon">💎</div><div class="val" id="oGross">--</div><div class="lbl">带来总价值（100%）</div></div>
+    <div class="o-card c-green"><div class="icon">💰</div><div class="val" id="oIncome">--</div><div class="lbl">用户收入 + 奖励</div></div>
+    <div class="o-card c-blue"><div class="icon">👁</div><div class="val" id="oVisits">--</div><div class="lbl">总访问</div></div>
+    <div class="o-card c-orange"><div class="icon">🆕</div><div class="val" id="oNew">--</div><div class="lbl">新用户</div></div>
+    <div class="o-card c-yellow"><div class="icon">🔗</div><div class="val" id="oLinks">--</div><div class="lbl">有效链接</div></div>
+  </div>
+
+  <section class="monitor-section dashboard-section" id="monitorSection">
+    <div class="monitor-head">
+      <div class="monitor-title"><h3>运营监控</h3><span class="monitor-live" id="monitorLive">监控在线</span></div>
+      <div class="monitor-controls"><select id="monitorDays" onchange="loadMonitoring()"><option value="7">近 7 天</option><option value="14" selected>近 14 天</option><option value="30">近 30 天</option></select><button class="tbtn tbtn-ghost" onclick="loadMonitoring()">刷新监控</button><span class="monitor-time" id="monitorTime"></span></div>
+    </div>
+    <div class="monitor-kpis">
+      <div class="monitor-kpi good" id="monitorPipelineKpi"><div class="v" id="monitorPipelineValue">--</div><div class="l">数据管道状态</div></div>
+      <div class="monitor-kpi"><div class="v" id="monitorAssetValue">--</div><div class="l">活跃推广资产</div></div>
+      <div class="monitor-kpi warn"><div class="v" id="monitorWithdrawValue">--</div><div class="l">待处理提现</div></div>
+      <div class="monitor-kpi good"><div class="v" id="monitorEquityValue">--</div><div class="l">有效权益码</div></div>
+    </div>
+    <div class="monitor-layout">
+      <div class="monitor-panel"><h4>收益与流量趋势</h4><div class="monitor-chart-wrap"><canvas id="monitorCanvas" aria-label="收益、访问量和新增用户趋势图"></canvas></div><div class="monitor-legend"><span><i style="background:#00A843"></i>累计收益</span><span><i style="background:#2979FF"></i>访问量</span><span><i style="background:#FF6B35"></i>新增用户</span></div></div>
+      <div class="monitor-panel"><h4>需要关注</h4><div class="monitor-alerts" id="monitorAlerts"><div class="monitor-alert"><div class="at">正在加载监控状态</div><div class="av">--</div></div></div></div>
+    </div>
+    <div class="monitor-footer"><span id="monitorSummaryText">--</span><span id="monitorUpdatedText">--</span></div>
+  </section>
+
+  <section class="insight-grid dashboard-section" id="insightSection" style="display:none">
+    <div class="insight-panel">
+      <div class="insight-panel-head"><div><h3>头部 KOC 表现</h3><small>按合计应得排序；毛收入、用户收入与额外奖励见用户详情</small></div><button class="tbtn tbtn-ghost" onclick="openLeaderboard()">完整排行</button></div>
+      <div class="top-performer-list" id="topPerformerList"></div>
+    </div>
+    <div class="insight-panel">
+      <div class="insight-panel-head"><div><h3>资金对账</h3><small id="walletCoverage">合计应得 = 可提现 + 审核中 + 已提现</small></div><button class="tbtn tbtn-ghost" onclick="openWithdrawalsModal()">查看明细</button></div>
+      <div class="wallet-viz"><div class="wallet-ring" id="walletRing"><div class="wallet-center"><strong id="walletTotal">$0</strong><span>合计应得</span></div></div><div class="wallet-breakdown" id="walletBreakdown"></div></div>
+    </div>
+  </section>
+
+  <section class="registration-section dashboard-section" id="registrationSection">
+    <div class="registration-head"><div><h3>注册与邀请</h3><p>账户 ID、注册来源、邀请归属和推荐官分销</p></div><button class="tbtn tbtn-ghost" onclick="loadRegistrations(true)">刷新注册数据</button></div>
+    <div class="registration-summary"><div><strong id="regTotal">--</strong><span>全部账户</span></div><div><strong id="regIds">--</strong><span>已分配用户 ID</span></div><div><strong id="regInvites">--</strong><span>站内直邀关系</span></div><div><strong id="regPremium">--</strong><span>尊贵推荐官</span></div></div>
+    <p class="registration-note" id="registrationStatsTime" aria-live="polite"></p>
+    <div class="registration-tools">
+      <div class="registration-note">网站注册由专属链接自动归因。App 新增读者来自推广链接和 code 的归因统计，与用户端保持一致。下方人工核验记录单独保存，不额外累加到新增读者数。</div>
+      <form class="registration-form" id="appReferralForm">
+        <input id="appReferralInviter" maxlength="50" autocomplete="off" placeholder="邀请人网站用户名" required>
+        <input id="appReferralUserId" maxlength="24" pattern="[A-Fa-f0-9]{24}" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="24 位 App User ID" required>
+        <input id="appReferralNote" maxlength="500" autocomplete="off" placeholder="核验备注（可选）">
+        <button class="tbtn tbtn-warm" type="submit">核验并导入</button>
+      </form>
+    </div>
+    <div class="registration-table-wrap"><table class="registration-table"><thead><tr><th>User ID</th><th>用户名</th><th>来源</th><th>注册时间</th><th>邀请人</th><th>站内直邀</th><th>活动直邀</th><th>推荐官</th><th>推广收入</th><th>App 新增读者</th><th>5% 分销</th></tr></thead><tbody id="registrationTableBody"><tr><td colspan="11" class="registration-empty">登录后加载注册数据</td></tr></tbody></table></div>
+    <div class="registration-detail" id="registrationDetail"></div>
+  </section>
+
+  <!-- Loading -->
+  <div id="loadingState" class="loading-wrap">
+    <div class="spinner"></div>
+    <div class="msg" id="loadMsg">正在加载全部用户数据...</div>
+  </div>
+
+  <!-- User table -->
+  <div class="main-content dashboard-section" id="mainContent" style="display:none">
+    <div class="table-wrap">
+      <div class="table-header">
+        <h3>KOC 用户列表</h3>
+        <input class="search-box" id="userSearch" placeholder="搜索用户..." oninput="filterTable()">
+      </div>
+      <div style="max-height:calc(100vh - 280px);overflow-y:auto">
+        <table>
+          <thead>
+            <tr>
+              <th onclick="sortTable('name')">用户 <span class="arrow" id="arrow-name"></span></th>
+              <th onclick="sortTable('gross_value')" style="color:#7c3aed;font-weight:600;">带来总价值 100% <span class="arrow" id="arrow-gross_value"></span></th>
+              <th onclick="sortTable('member_income')" style="color:#16a34a;font-weight:600;">用户收入 80% <span class="arrow" id="arrow-member_income"></span></th>
+              <th onclick="sortTable('reward_income_total')" style="color:#10B981;">额外奖励 <span class="arrow" id="arrow-reward_income_total"></span></th>
+              <th onclick="sortTable('available')" style="color:#00A843;">可提现 <span class="arrow" id="arrow-available"></span></th>
+              <th onclick="sortTable('frozen')" style="color:#E6A800;">审核中 <span class="arrow" id="arrow-frozen"></span></th>
+              <th onclick="sortTable('withdrawn_total')" style="color:#64748B;">已提现 <span class="arrow" id="arrow-withdrawn_total"></span></th>
+              <th onclick="sortTable('visits')">访问量 <span class="arrow" id="arrow-visits"></span></th>
+              <th onclick="sortTable('siteRegistrations')">站内注册 <span class="arrow" id="arrow-siteRegistrations"></span></th>
+              <th onclick="sortTable('appDownloads')">App 新增读者 <span class="arrow" id="arrow-appDownloads"></span></th>
+              <th onclick="sortTable('links')">链接数 <span class="arrow" id="arrow-links"></span></th>
+            </tr>
+          </thead>
+          <tbody id="userTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Detail panel -->
+<div id="detailOverlay" onclick="closeDetail()"></div>
+<div id="detailPanel">
+  <div class="detail-header">
+    <h2 id="detailName"></h2>
+    <div style="display:flex;align-items:center;gap:8px"><button class="tbtn tbtn-primary" type="button" onclick="openUserPreview()">👁 查看用户界面</button><button class="tbtn tbtn-warm" type="button" onclick="resetSelectedPassword()">🔑 重置密码</button><button class="close-btn" onclick="closeDetail()">✕</button></div>
+  </div>
+  <div class="detail-metrics" id="detailMetrics"></div>
+  <div class="metric-group" style="margin-top:14px">用户本人页面（同一账号登录后看到的数字）</div>
+  <div class="detail-metrics" id="memberViewMetrics"><div class="dm"><div class="v">…</div><div class="l">正在核对用户视角</div></div></div>
+  <div class="edit-income"><strong>收入调整</strong><input id="incomeAdjustmentInput" type="number" step="0.01" placeholder="0.00"><button onclick="saveIncomeAdjustment()">保存</button><small>正数增加，负数扣减；不覆盖原始推广数据</small></div>
+  <div class="detail-chart"><h4>📈 14天趋势</h4><canvas id="trendCanvas" height="160"></canvas></div>
+  <div class="daily-income"><div class="daily-income-head"><h4>逐日推广收益</h4><small>最近 31 天，金额按自然日独立统计</small></div><div id="dailyIncomeBody"><div class="wd-empty">加载中...</div></div></div>
+  <div class="book-list" id="bookList"></div>
+</div>
+
+<!-- User-facing dashboard preview -->
+<div class="user-preview-overlay" id="userPreviewOverlay" onclick="if(event.target===this)closeUserPreview()">
+  <div class="user-preview-shell" role="dialog" aria-modal="true" aria-label="用户界面预览">
+    <div class="user-preview-head">
+      <div>
+        <div class="user-preview-kicker">只读用户视角</div>
+        <h2 id="userPreviewTitle">用户界面预览</h2>
+        <p id="userPreviewSubtitle">正在加载用户端数据...</p>
+      </div>
+      <button class="close-btn" type="button" onclick="closeUserPreview()">✕</button>
+    </div>
+    <div class="user-preview-body">
+      <div class="user-preview-hero">
+        <div class="user-preview-stat primary"><span>Net income (80%)</span><strong id="upNetIncome">--</strong><small>累计净推广收入</small></div>
+        <div class="user-preview-stat"><span>Available balance</span><strong id="upAvailable">--</strong><small>收益中心可提现</small></div>
+        <div class="user-preview-stat"><span>Total earned</span><strong id="upTotalEarned">--</strong><small>钱包累计收益</small></div>
+        <div class="user-preview-stat"><span>Withdrawn</span><strong id="upWithdrawn">--</strong><small>已提现 / 历史结算</small></div>
+      </div>
+      <div class="user-preview-metrics" id="userPreviewMetrics"></div>
+      <section class="user-preview-section">
+        <div class="user-preview-section-head"><h3>14-Day Net Income</h3><span>80% 结算口径</span></div>
+        <div class="user-preview-chart" id="userPreviewChart"><div class="up-empty">No data</div></div>
+      </section>
+      <section class="user-preview-section">
+        <div class="user-preview-section-head"><h3>Daily Net Income</h3><span>最近 10 天</span></div>
+        <div id="userPreviewDaily"><div class="up-empty">No data</div></div>
+      </section>
+      <section class="user-preview-section">
+        <div class="user-preview-section-head"><h3>My Books</h3><span id="userPreviewBooksCount">0 books</span></div>
+        <div id="userPreviewBooks"><div class="up-empty">No data</div></div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<!-- Anonymous modal -->
+<div class="modal-overlay" id="anonModal">
+  <div class="modal-box" style="max-width:900px">
+    <button class="modal-close" onclick="closeModal(\'anonModal\')">✕</button>
+    <h3>👥 匿名链接</h3>
+    <div style="margin:8px 0 14px;color:var(--dim);font-size:12px">共 <span id="anonCount">0</span> 条未归属链接，每行可单独分配给指定KOC</div>
+    <div style="max-height:500px;overflow-y:auto">
+      <table class="anon-table"><thead><tr><th>类型</th><th>Code/Link</th><th>书名</th><th>UV</th><th>收入</th><th>分配给</th><th></th></tr></thead><tbody id="anonModalBody"></tbody></table>
+    </div>
+  </div>
+</div>
+
+<!-- Withdrawals Review Modal -->
+<div class="wd-overlay" id="wdOverlay" onclick="if(event.target===this)closeWdModal()">
+  <div class="wd-modal">
+    <div class="wd-head">
+      <h2>💵 提现审核</h2>
+      <button class="close-btn" onclick="closeWdModal()">✕</button>
+    </div>
+    <div class="wd-stats" id="wdStats">
+      <div class="wds pending"><div class="v" id="wdSPendC">--</div><div class="l">待审核</div></div>
+      <div class="wds pending"><div class="v" id="wdSPendAmt">--</div><div class="l">待审核金额</div></div>
+      <div class="wds approved"><div class="v" id="wdSApprC">--</div><div class="l">已通过</div></div>
+      <div class="wds rejected"><div class="v" id="wdSRejC">--</div><div class="l">已拒绝</div></div>
+    </div>
+    <div class="wd-tabs">
+      <div class="wd-tab active" data-wd-tab="pending" onclick="switchWdTab('pending')">⏳ 待审核</div>
+      <div class="wd-tab" data-wd-tab="approved" onclick="switchWdTab('approved')">✅ 已通过</div>
+      <div class="wd-tab" data-wd-tab="rejected" onclick="switchWdTab('rejected')">❌ 已拒绝</div>
+      <div class="wd-tab" data-wd-tab="all" onclick="switchWdTab('all')">📋 全部</div>
+      <div style="flex:1"></div>
+      <button class="tbtn tbtn-ghost" onclick="loadWithdrawals()" style="align-self:center">🔄 刷新</button>
+    </div>
+    <div class="wd-list" id="wdList"><div class="wd-empty">加载中...</div></div>
+  </div>
+</div>
+
+<div class="feature-overlay" id="leaderboardOverlay" onclick="if(event.target===this)closeFeature('leaderboardOverlay')">
+  <div class="feature-modal"><div class="feature-head"><h2>动态排行榜</h2><button class="close-btn" onclick="closeFeature('leaderboardOverlay')">×</button></div>
+    <div class="feature-body"><div class="feature-toolbar"><button class="feature-tab active" data-rank="income" onclick="renderLeaderboard('income')">收益</button><button class="feature-tab" data-rank="visits" onclick="renderLeaderboard('visits')">访问量</button><button class="feature-tab" data-rank="newUsers" onclick="renderLeaderboard('newUsers')">新增用户</button><button class="tbtn tbtn-ghost" onclick="refreshLeaderboard()">刷新</button><span id="leaderboardUpdated" style="font-size:12px;color:var(--dim)"></span></div><div id="leaderboardBody"></div></div>
+  </div>
+</div>
+
+<div class="feature-overlay" id="equityOverlay" onclick="if(event.target===this)closeFeature('equityOverlay')">
+  <div class="feature-modal"><div class="feature-head"><h2>权益码使用情况</h2><button class="close-btn" onclick="closeFeature('equityOverlay')">×</button></div>
+    <div class="feature-body"><div class="code-summary" id="equitySummary"></div><div id="equityBody"><div class="wd-empty">加载中...</div></div></div>
+  </div>
+</div>
+
+<div class="feature-overlay" id="registrationOverlay" onclick="if(event.target===this)closeFeature('registrationOverlay')">
+  <div class="feature-modal"><div class="feature-head"><h2>注册与邀请归因</h2><button class="close-btn" onclick="closeFeature('registrationOverlay')">×</button></div>
+    <div class="feature-body">
+      <div class="code-summary" id="registrationSummary"></div>
+      <div class="registration-note">网站注册由专属链接自动归因。App 注册必须核验真实 24 位 NovelFlow App User ID 后手动导入，同一 App 用户全局只能归属一位邀请人。</div>
+      <form class="registration-form" id="appReferralModalForm" onsubmit="submitAppReferralFromModal(event)"><input id="appReferralModalInviter" maxlength="50" placeholder="邀请人网站用户名" required><input id="appReferralModalUserId" maxlength="24" pattern="[A-Fa-f0-9]{24}" placeholder="24 位 App User ID" required><input id="appReferralModalNote" maxlength="500" placeholder="核验备注（可选）"><button class="tbtn tbtn-warm" type="submit">核验并导入</button></form>
+      <div class="registration-tabs"><button class="feature-tab active" data-registration-tab="website">网站注册</button><button class="feature-tab" data-registration-tab="app">App 注册</button></div>
+      <div id="registrationBody"><div class="wd-empty">加载中...</div></div>
+    </div>
+  </div>
+</div>
+
+<script>
+    function escapeHtml(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#039;');}
+const API_BASE = window.location.origin;
+let adminToken = '';
+let allStats = null;
+let registrationData = null;
+let sortKey = 'total_earned';
+let sortDir = -1;
+let selectedUser = null;
+
+async function requestJson(url, options = {}, timeoutMs = 35000) {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const response = await fetch(url, { ...options, signal: controller.signal });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      const error = new Error(data.error || `HTTP ${response.status}`);
+      error.status = response.status;
+      throw error;
+    }
+    return data;
+  } catch (error) {
+    if (error && error.name === 'AbortError') throw new Error('请求超时，请稍后重试');
+    throw error;
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
+setInterval(()=>{
+  const d=new Date();
+  document.getElementById('clock').textContent=d.toLocaleString('zh-CN',{timeZone:'Asia/Shanghai'});
+},1000);
+
+/* Auth */
+async function doLogin(){
+  const u=document.getElementById('loginUser').value.trim();
+  const p=document.getElementById('loginPass').value;
+  if(!u||!p){document.getElementById('loginErr').textContent='请填写用户名和密码';return;}
+  try {
+    const d=await requestJson(API_BASE+'/api/admin-login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:u,password:p})},12000);
+    if(!d.token)throw new Error('登录响应无效');
+    adminToken=d.token;localStorage.setItem('nf_admin_token',adminToken);showApp();
+  } catch(error) {
+    document.getElementById('loginErr').textContent=error.message||'网络错误';
+  }
+}
+function doLogout(){adminToken='';localStorage.removeItem('nf_admin_token');location.reload();}
+function showApp(){
+  document.getElementById('loginWrap').classList.remove('show');
+  document.getElementById('mainApp').style.display='block';
+  loadAllData();
+  pollWithdrawalBadge();
+}
+(function(){const t=localStorage.getItem('nf_admin_token');if(t){adminToken=t;showApp();}})();
+
+async function api(url, options = {}){
+  const headers={Authorization:'Bearer '+adminToken,'Content-Type':'application/json',...(options.headers||{})};
+  try{return await requestJson(API_BASE+url,{...options,headers});}
+  catch(error){if(error&&error.status===401)doLogout();throw error;}
+}
+function userKey(username){return (allStats&&allStats.users&&allStats.users[username]&&allStats.users[username].username)||username;}
+function toggleAdminMenu(){
+  const sidebar=document.querySelector('.app-sidebar');const overlay=document.getElementById('sidebarOverlay');const button=document.getElementById('mobileMenuBtn');
+  const open=!(sidebar&&sidebar.classList.contains('open'));
+  if(sidebar)sidebar.classList.toggle('open',open);if(overlay)overlay.classList.toggle('open',open);if(button)button.setAttribute('aria-expanded',String(open));
+}
+function closeAdminMenu(){
+  document.querySelector('.app-sidebar')?.classList.remove('open');document.getElementById('sidebarOverlay')?.classList.remove('open');document.getElementById('mobileMenuBtn')?.setAttribute('aria-expanded','false');
+}
+function scrollAdminTo(id,button){
+  const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});
+  document.querySelectorAll('.sidebar-nav button').forEach(b=>b.classList.remove('active'));
+  if(button)button.classList.add('active');
+  closeAdminMenu();
+}
+function syncGlobalSearch(){
+  const value=document.getElementById('globalSearch')?.value||'';
+  const target=document.getElementById('userSearch');if(target)target.value=value;
+  if(allStats)renderTable();
+  if(registrationData)renderRegistrationTable();
+  if(value)document.getElementById('mainContent')?.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+/* Avatar color hash */
+function avatarColor(name){
+  const colors=['#FFC300','#FF6B35','#00C853','#2979FF','#AB47BC','#00BCD4','#E91E63','#795548'];
+  let h=0;for(let i=0;i<name.length;i++)h=name.charCodeAt(i)+((h<<5)-h);
+  return colors[Math.abs(h)%colors.length];
+}
+
+/* Load ALL data */
+async function loadAllData(){
+  document.getElementById('loadingState').style.display='flex';
+  document.getElementById('mainContent').style.display='none';
+  document.getElementById('loadMsg').textContent='正在加载全部用户数据...';
+  try{
+    allStats = await api('/api/admin-all-stats');
+    if(!allStats||!allStats.users||!allStats.totals)throw new Error('统计接口返回格式异常');
+    await Promise.all([loadAllWallets(),loadMonitoring()]);
+    renderOverview();
+    renderOperationalInsights();
+    renderTable();
+    document.getElementById('loadingState').style.display='none';
+    document.getElementById('mainContent').style.display='block';
+    loadRegistrations(false);
+  }catch(e){
+    document.getElementById('loadMsg').textContent='加载失败: '+e.message;
+  }
+}
+
+let monitorData = null;
+async function loadMonitoring(){
+  const section=document.getElementById('monitorSection');
+  if(!section||!adminToken)return;
+  try{
+    const days=document.getElementById('monitorDays')?.value||14;
+    const d=await api('/api/admin-monitoring?days='+encodeURIComponent(days)+'&t='+Date.now());
+    monitorData=d;section.style.display='block';renderMonitoring();
+  }catch(e){
+    monitorData=null;
+    section.style.display='block';
+    const live=document.getElementById('monitorLive');
+    if(live){live.textContent='监控异常';live.style.color='var(--red)';live.style.background='var(--red-light)';}
+    const alerts=document.getElementById('monitorAlerts');
+    if(alerts)alerts.innerHTML='<div class="monitor-alert critical"><div class="at">监控接口加载失败</div><div class="av">'+escapeHtml(e.message||'未知错误')+'</div></div>';
+    const stat=document.getElementById('monitorChartStat');if(stat)stat.textContent='数据不可用';
+    const legend=document.querySelector('.monitor-legend');if(legend)legend.innerHTML='<span>趋势数据暂不可用</span>';
+    drawMonitoringChart([]);
+    renderOverviewVisuals();
+    const health=document.getElementById('sidebarHealthText');if(health)health.textContent='监控暂不可用';
+  }
+}
+let monitorMetric='visits';
+function ensureMonitorMetricTabs(){
+  const panel=document.querySelector('.monitor-layout .monitor-panel');if(!panel||panel.querySelector('.metric-tabs'))return;
+  const h=panel.querySelector('h4');const wrap=document.createElement('div');wrap.className='insight-panel-head';
+  h.parentNode.insertBefore(wrap,h);wrap.appendChild(h);
+  const tabs=document.createElement('div');tabs.className='metric-tabs';tabs.innerHTML='<button class="metric-tab" data-monitor-metric="income" onclick="setMonitorMetric(\'income\')">收益</button><button class="metric-tab active" data-monitor-metric="visits" onclick="setMonitorMetric(\'visits\')">访问</button><button class="metric-tab" data-monitor-metric="new_users" onclick="setMonitorMetric(\'new_users\')">新增</button>';wrap.appendChild(tabs);
+  const stat=document.createElement('div');stat.className='chart-stat';stat.id='monitorChartStat';panel.querySelector('.monitor-chart-wrap').appendChild(stat);
+}
+function setMonitorMetric(metric){monitorMetric=metric;document.querySelectorAll('[data-monitor-metric]').forEach(b=>b.classList.toggle('active',b.dataset.monitorMetric===metric));drawMonitoringChart((monitorData&&monitorData.trend)||[]);}
+function renderMonitoring(){
+  ensureMonitorMetricTabs();
+  const d=monitorData||{};const s=d.summary||{};
+  const pipelineAge=s.pipeline_age_hours;
+  const pipeline=document.getElementById('monitorPipelineKpi');
+  const pipelineValue=document.getElementById('monitorPipelineValue');
+  if(pipelineValue)pipelineValue.textContent=pipelineAge===null?'未知':(pipelineAge<1?'刚刚更新':pipelineAge.toFixed(1)+' 小时前');
+  if(pipeline){pipeline.classList.toggle('good',pipelineAge!==null&&pipelineAge<=6);pipeline.classList.toggle('bad',pipelineAge===null||pipelineAge>6);pipeline.classList.toggle('warn',pipelineAge!==null&&pipelineAge>3&&pipelineAge<=6);}
+  const sidebarHealth=document.getElementById('sidebarHealthText');if(sidebarHealth)sidebarHealth.textContent=(pipelineAge!==null&&pipelineAge<=6)?'系统监控在线':'数据需要关注';
+  const asset=document.getElementById('monitorAssetValue');if(asset)asset.textContent=(s.asset_count||0).toLocaleString();
+  const withdraw=document.getElementById('monitorWithdrawValue');if(withdraw)withdraw.textContent=(s.pending_withdrawals||0)+' 笔 / $'+(s.pending_withdrawal_amount||0).toFixed(2);
+  const equity=document.getElementById('monitorEquityValue');if(equity)equity.textContent=(s.equity_active||0)+' 个';
+  const time=document.getElementById('monitorTime');if(time)time.textContent='刷新于 '+new Date(d.last_updated||Date.now()).toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'});
+  const footer=document.getElementById('monitorSummaryText');if(footer)footer.textContent='用户数据 '+(s.user_count||0)+' 个 · 已通过提现 $'+(s.approved_withdrawal_amount||0).toFixed(2)+' · 过期权益码 '+(s.equity_expired||0)+' 个';
+  const updated=document.getElementById('monitorUpdatedText');if(updated)updated.textContent='管道时间 '+(s.pipeline_last_updated?new Date(s.pipeline_last_updated).toLocaleString('zh-CN'):'未知');
+  const alerts=document.getElementById('monitorAlerts');
+  if(alerts)alerts.innerHTML=(d.alerts||[]).map(a=>'<div class="monitor-alert '+escapeHtml(a.level||'info')+'"><div class="at">'+escapeHtml(a.title||'状态')+'</div><div class="av">'+escapeHtml(a.value||'')+'</div></div>').join('');
+  drawMonitoringChart(d.trend||[]);
+}
+function drawMonitoringChart(trend){
+  const canvas=document.getElementById('monitorCanvas');if(!canvas)return;
+  const rect=canvas.parentElement.getBoundingClientRect();const ratio=window.devicePixelRatio||1;const W=Math.max(220,Math.floor(rect.width-16));const H=220;
+  canvas.width=W*ratio;canvas.height=H*ratio;canvas.style.width=W+'px';canvas.style.height=H+'px';
+  const ctx=canvas.getContext('2d');ctx.scale(ratio,ratio);ctx.clearRect(0,0,W,H);
+  const pad={l:44,r:12,t:18,b:28};const cw=W-pad.l-pad.r;const ch=H-pad.t-pad.b;const n=trend.length;
+  if(!n){ctx.fillStyle='#999';ctx.font='12px sans-serif';ctx.fillText('暂无趋势数据',pad.l,95);return;}
+  const series={income:{key:'income',color:'#16a34a',prefix:'$',label:'累计收益'},visits:{key:'visits',color:'#2563eb',prefix:'',label:'访问量'},new_users:{key:'new_users',color:'#ea580c',prefix:'',label:'新增用户'}};
+  const selected=series[monitorMetric]||series.visits;const values=trend.map(x=>Number(x[selected.key])||0);const max=Math.max(...values,1);
+  ctx.strokeStyle='#e8e8e8';ctx.lineWidth=1;ctx.font='10px sans-serif';ctx.fillStyle='#999';ctx.textAlign='right';
+  for(let i=0;i<=4;i++){const y=pad.t+ch*(1-i/4);ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(W-pad.r,y);ctx.stroke();const tick=max*i/4;ctx.fillText(selected.prefix+(monitorMetric==='income'?tick.toFixed(0):Math.round(tick)),pad.l-6,y+3);}
+  ctx.textAlign='center';const step=Math.max(1,Math.ceil(n/7));for(let i=0;i<n;i+=step){const x=pad.l+cw*i/(n-1||1);ctx.fillText(String(trend[i].date||'').slice(5),x,H-8);}
+  const points=values.map((value,i)=>({x:pad.l+cw*i/(n-1||1),y:pad.t+ch*(1-value/max)}));
+  const gradient=ctx.createLinearGradient(0,pad.t,0,pad.t+ch);gradient.addColorStop(0,selected.color+'35');gradient.addColorStop(1,selected.color+'00');ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.lineTo(points[points.length-1].x,pad.t+ch);ctx.lineTo(points[0].x,pad.t+ch);ctx.closePath();ctx.fillStyle=gradient;ctx.fill();
+  ctx.strokeStyle=selected.color;ctx.lineWidth=2.5;ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.stroke();
+  const stat=document.getElementById('monitorChartStat');if(stat)stat.textContent=selected.label+' '+selected.prefix+(values[values.length-1]||0).toLocaleString();
+  const legend=document.querySelector('.monitor-legend');if(legend)legend.innerHTML='<span><i style="background:'+selected.color+'"></i>'+selected.label+'</span><span>峰值 '+selected.prefix+max.toLocaleString()+'</span><span>'+trend.length+' 个数据点</span>';
+}
+
+/* Wallet balances (per-user) */
+let _walletCache = {};
+let _walletFailures = 0;
+async function loadAllWallets(){
+  const users=Object.keys(allStats.users||{});
+  _walletCache={};_walletFailures=0;
+  users.forEach(u=>{
+    const d=allStats.users[u];if(!d)return;
+    d.wallet_status='unavailable';
+    delete d.available_balance;delete d.frozen_total;delete d.pending_total;
+    delete d.bonus_balance;delete d.total_dn_income;delete d.approved_total;
+  });
+  if(!users.length)return;
+  const batchSize=10;
+  for(let i=0;i<users.length;i+=batchSize){
+    const batch=users.slice(i,i+batchSize);
+    const results=await Promise.allSettled(batch.map(u=>api('/api/admin-user-wallet?username='+encodeURIComponent(userKey(u)))));
+    results.forEach((r,idx)=>{
+      if(r.status==='fulfilled'&&r.value&&r.value.success){
+        _walletCache[batch[idx]]=r.value;
+        const d=allStats.users[batch[idx]];
+        if(d){
+          d.wallet_status='available';
+          d.available_balance=r.value.available_balance;
+          d.frozen_total=r.value.frozen_total;
+          d.pending_total=r.value.pending_total;
+          d.bonus_balance=r.value.bonus_balance;
+          d.total_dn_income=r.value.total_dn_income;
+          d.approved_total=r.value.approved_total;
+          d.withdrawn_total=r.value.withdrawn_total??r.value.approved_total;
+          d.total_earned=Number(r.value.total_earned);
+          if(!Number.isFinite(d.total_earned)){
+            d.total_earned=Number(r.value.available_balance||0)+Number(r.value.frozen_total||0)+Number(r.value.withdrawn_total??r.value.approved_total??0);
+          }
+          d.promotion_income=Number(r.value.promotion_income_total??r.value.commission_income??r.value.total_dn_income)||0;
+          d.gross_value=Number(r.value.gross_value??r.value.gross_dn_income??r.value.source_total_dn_income)||0;
+          d.member_income=Number(r.value.member_income)||0;
+          d.reward_income_total=Number(r.value.reward_income_total)||0;
+          d.settled_promotion_income=d.promotion_income;
+          d.wallet_reconciliation_required=Boolean(r.value.reconciliation_required);
+        }
+      }else _walletFailures++;
+    });
+  }
+}
+
+function renderOverview(){
+  const t=allStats.totals||{};
+  document.getElementById('oUsers').textContent=t.totalUsers||0;
+  const wallets=Object.values(_walletCache||{});
+  const earned=wallets.reduce((sum,w)=>sum+(Number(w.total_earned)||0),0);
+  const gross=wallets.reduce((sum,w)=>sum+(Number(w.gross_value!==undefined?w.gross_value:w.gross_dn_income)||0),0);
+  const grossEl=document.getElementById('oGross');
+  if(grossEl)grossEl.textContent=wallets.length?'$'+gross.toFixed(2):'--';
+  document.getElementById('oIncome').textContent=wallets.length?'$'+earned.toFixed(2):'--';
+  document.getElementById('oVisits').textContent=(t.visits||0).toLocaleString();
+  document.getElementById('oNew').textContent=(t.newUsers||0).toLocaleString();
+  document.getElementById('oLinks').textContent=t.totalLinks||0;
+  renderOverviewVisuals();
+}
+
+function renderOverviewVisuals(){
+  const trend=(monitorData&&monitorData.trend)||[];
+  const defs=[
+    {id:'oUsers',key:null,text:'活跃推广用户',color:'#7c3aed'},
+    {id:'oGross',key:null,text:'推广带来的全部 CPS 收益（报表口径）',color:'#7c3aed'},
+    {id:'oIncome',key:'income',text:'用户收入 + 额外奖励（发放口径）',color:'#16a34a'},
+    {id:'oVisits',key:'visits',text:'全渠道访问',color:'#2563eb'},
+    {id:'oNew',key:'new_users',text:'新增转化用户',color:'#ea580c'},
+    {id:'oLinks',key:null,text:'有效推广链接',color:'#ca8a04'},
+  ];
+  defs.forEach(def=>{
+    const value=document.getElementById(def.id);const card=value&&value.closest('.o-card');if(!card)return;
+    let delta=card.querySelector('.delta');if(!delta){delta=document.createElement('div');delta.className='delta';card.appendChild(delta);}
+    delta.textContent=def.text;
+    let canvas=card.querySelector('canvas.spark');
+    if(!def.key){if(canvas)canvas.remove();return;}
+    if(!canvas){canvas=document.createElement('canvas');canvas.className='spark';canvas.width=148;canvas.height=52;card.appendChild(canvas);}
+    const values=trend.map(row=>Number(row[def.key])||0);
+    drawSparkline(canvas,values,def.color);
+  });
+}
+function drawSparkline(canvas,values,color){
+  const ctx=canvas.getContext('2d');const W=canvas.width,H=canvas.height;ctx.clearRect(0,0,W,H);if(!values.length)return;
+  const min=Math.min(...values),max=Math.max(...values);const range=max-min||1;
+  ctx.strokeStyle=color;ctx.lineWidth=3;ctx.lineJoin='round';ctx.beginPath();values.forEach((v,i)=>{const x=3+(W-6)*i/(values.length-1||1);const y=H-5-(H-10)*(v-min)/range;i?ctx.lineTo(x,y):ctx.moveTo(x,y);});ctx.stroke();
+}
+function renderOperationalInsights(){
+  const section=document.getElementById('insightSection');if(!section||!allStats)return;section.style.display='grid';
+  const users=Object.entries(allStats.users||{}).sort((a,b)=>(Number(b[1].total_earned)||0)-(Number(a[1].total_earned)||0)).slice(0,6);
+  const max=Math.max(...users.map(([,d])=>Number(d.total_earned)||0),1);
+  document.getElementById('topPerformerList').innerHTML=users.map(([name,d],i)=>{const income=Number(d.total_earned)||0;const width=income>0?Math.max(3,income/max*100):0;return '<div class="performer-row"><div class="performer-rank">'+String(i+1).padStart(2,'0')+'</div><div class="performer-name">'+escapeHtml(name)+'</div><div class="performer-bar"><span style="width:'+width.toFixed(1)+'%"></span></div><div class="performer-value">$'+income.toFixed(2)+'</div></div>';}).join('')||'<div class="wd-empty">暂无用户数据</div>';
+  const wallets=Object.values(_walletCache||{});const available=wallets.reduce((s,w)=>s+(Number(w.available_balance)||0),0);const frozen=wallets.reduce((s,w)=>s+(Number(w.frozen_total)||0),0);const paid=wallets.reduce((s,w)=>s+(Number(w.approved_total)||0),0);const total=available+frozen+paid;
+  const ap=total?available/total*100:0;const fp=total?frozen/total*100:0;
+  const ring=document.getElementById('walletRing');if(ring)ring.style.background='conic-gradient(#16a34a 0 '+ap.toFixed(1)+'%,#fbbf24 '+ap.toFixed(1)+'% '+(ap+fp).toFixed(1)+'%,#2563eb '+(ap+fp).toFixed(1)+'% 100%)';
+  document.getElementById('walletTotal').textContent='$'+total.toFixed(2);
+  document.getElementById('walletBreakdown').innerHTML=[['#16a34a','可提现',available],['#fbbf24','审核中（冻结）',frozen],['#2563eb','已提现',paid]].map(x=>'<div class="wallet-line"><span><i class="wallet-dot" style="background:'+x[0]+'"></i>'+x[1]+'</span><strong>$'+x[2].toFixed(2)+'</strong></div>').join('');
+  const coverage=document.getElementById('walletCoverage');if(coverage){const expected=Object.keys(allStats.users||{}).length;coverage.textContent=_walletFailures?`已加载 ${wallets.length}/${expected} 个钱包，${_walletFailures} 个暂时不可用`:'合计应得 = 可提现 + 审核中 + 已提现';}
+}
+
+/* Table */
+function getFilteredUsers(){
+  const search=(document.getElementById('userSearch').value||'').toLowerCase();
+  let users=Object.entries(allStats.users||{});
+  if(search) users=users.filter(([u])=>u.toLowerCase().includes(search));
+  users.sort(([au,ad],[bu,bd])=>{
+    let va,vb;
+    if(sortKey==='name'){va=au.toLowerCase();vb=bu.toLowerCase();return sortDir*va.localeCompare(vb);}
+    if(sortKey==='links'){va=ad.completedLinks;vb=bd.completedLinks;}
+    else if(sortKey==='income'){va=ad.promotion_income||0;vb=bd.promotion_income||0;}
+    else if(sortKey==='available'){va=ad.available_balance||0;vb=bd.available_balance||0;}
+    else if(sortKey==='frozen'){va=ad.frozen_total||0;vb=bd.frozen_total||0;}
+    else{va=ad[sortKey]||0;vb=bd[sortKey]||0;}
+    return sortDir*(va-vb);
+  });
+  return users;
+}
+
+function renderTable(){
+  const users=getFilteredUsers();
+  const tbody=document.getElementById('userTableBody');
+  tbody.innerHTML=users.map(([u,d])=>{
+    const initial=u.charAt(0).toUpperCase();
+    const bg=avatarColor(u);
+    const sel=selectedUser===u?'selected':'';
+    const walletAvailable=d.wallet_status==='available';
+    const frozen=walletAvailable?Number(d.frozen_total||0):null;
+    const watchReasons=[];
+    if(!walletAvailable)watchReasons.push('钱包数据取不到');
+    else{
+      if(frozen>0)watchReasons.push('有提现在审核 $'+frozen.toFixed(2));
+      if(Number(d.income_adjustment)!==0)watchReasons.push('有财务调整');
+      if(d.wallet_reconciliation_required)watchReasons.push('收益待核对');
+    }
+    const watch=watchReasons.length>0;
+    const completion=d.totalLinks?Math.min(100,(d.completedLinks||0)/d.totalLinks*100):0;
+    const availableLabel=walletAvailable?'$'+Number(d.available_balance||0).toFixed(2):'--';
+    const frozenLabel=walletAvailable?'$'+frozen.toFixed(2):'--';
+    const totalEarnedLabel=walletAvailable?'$'+Number(d.total_earned||0).toFixed(2):'--';
+    const grossLabel=walletAvailable?'$'+Number(d.gross_value||0).toFixed(2):'--';
+    const memberLabel=walletAvailable?'$'+Number(d.member_income||0).toFixed(2):'--';
+    const rewardLabel=walletAvailable?'$'+Number(d.reward_income_total||0).toFixed(2):'--';
+    const paidLabel=walletAvailable?'$'+Number(d.withdrawn_total??d.approved_total??0).toFixed(2):'--';
+    const siteRegistrations=Number.isFinite(Number(d.siteRegistrations)) && d.siteRegistrations !== null
+      ? Number(d.siteRegistrations).toLocaleString()
+      : '--';
+    const healthLabel=watch?('待关注 · '+watchReasons.join(' + ')):'正常';
+    return `<tr class="${sel}" data-user="${escapeHtml(u)}">
+      <td><div class="user-cell"><div class="avatar" style="background:${bg}">${escapeHtml(initial)}</div><div><div>${escapeHtml(u)}</div><span class="health-chip ${watch?'watch':''}" title="${escapeHtml(healthLabel)}">${escapeHtml(healthLabel)}</span></div></div></td>
+      <td><span style="color:#7c3aed;font-weight:700">${grossLabel}</span></td>
+      <td><span style="color:#16a34a;font-weight:700">${memberLabel}</span></td>
+      <td><span style="color:#10B981">${rewardLabel}</span></td>
+      <td><span style="color:#00A843;font-weight:600">${availableLabel}</span></td>
+      <td><span style="color:#E6A800">${frozenLabel}</span></td>
+      <td><span style="color:#64748B">${paidLabel}</span></td>
+      <td>${(d.visits||0).toLocaleString()}</td>
+      <td>${siteRegistrations}</td>
+      <td>${(d.appDownloads||d.newUsers||0).toLocaleString()}</td>
+      <td><span class="link-count">${d.completedLinks}/${d.totalLinks}</span><div class="user-progress"><span style="width:${completion.toFixed(0)}%"></span></div></td>
+    </tr>`;
+  }).join('');
+  tbody.querySelectorAll('tr[data-user]').forEach(row=>row.addEventListener('click',()=>openDetail(row.dataset.user)));
+}
+
+async function loadRegistrations(force){
+  if(!adminToken)return;
+  const body=document.getElementById('registrationTableBody');
+  if(body&&!registrationData)body.innerHTML='<tr><td colspan="11" class="registration-empty">正在加载注册数据...</td></tr>';
+  try{
+    registrationData=await api('/api/admin-registrations');
+    document.getElementById('regTotal').textContent=(registrationData.total||0).toLocaleString();
+    document.getElementById('regIds').textContent=(registrationData.assigned_ids||0).toLocaleString();
+    document.getElementById('regInvites').textContent=Number(registrationData.direct_referrals||0).toLocaleString();
+    document.getElementById('regPremium').textContent=registrationData.premium_recommenders===null?'待同步':Number(registrationData.premium_recommenders||0).toLocaleString();
+    const snapshotTime = document.getElementById('registrationStatsTime');
+    if (snapshotTime) snapshotTime.textContent = registrationData.last_updated
+      ? '推广数据更新于 ' + registrationDate(registrationData.last_updated) + (registrationData.data_through ? ' · 数据截至 ' + registrationData.data_through : '')
+      : '推广数据暂不可用，新增读者显示为 --';
+    renderRegistrationTable();
+  }catch(error){
+    if(body)body.innerHTML='<tr><td colspan="11" class="registration-empty" style="color:var(--red)">加载失败: '+escapeHtml(error.message||'未知错误')+'</td></tr>';
+  }
+}
+
+function renderDailyIncome(rows){
+  const body=document.getElementById('dailyIncomeBody');
+  if(!body)return;
+  const items=Array.isArray(rows)?rows.slice(-31):[];
+  if(!items.length){body.innerHTML='<div class="wd-empty">暂无逐日收益快照</div>';return;}
+  const total=items.reduce((sum,row)=>sum+(Number(row.income)||0),0);
+  body.innerHTML='<table class="daily-income-table"><thead><tr><th>日期</th><th>当日收益</th><th>累计收益</th><th>访问</th><th>新增</th></tr></thead><tbody>'+items.slice().reverse().map(row=>'<tr><td>'+escapeHtml(row.date||'-')+'</td><td>$'+(Number(row.income)||0).toFixed(2)+'</td><td>$'+(Number(row.cumulative_income)||0).toFixed(2)+'</td><td>'+((Number(row.visits)||0).toLocaleString())+'</td><td>'+((Number(row.new_users)||0).toLocaleString())+'</td></tr>').join('')+'</tbody><tfoot><tr><th>显示期间合计</th><th>$'+total.toFixed(2)+'</th><th colspan="3"></th></tr></tfoot></table>';
+}
+
+async function submitAppReferral(event){
+  event.preventDefault();
+  const inviter=document.getElementById('appReferralInviter').value.trim();
+  const appUserId=document.getElementById('appReferralUserId').value.trim().toLowerCase();
+  const note=document.getElementById('appReferralNote').value.trim();
+  if(!/^[a-f0-9]{24}$/.test(appUserId)){showToast('请输入 24 位 App User ID','error');return;}
+  const button=event.currentTarget.querySelector('button[type="submit"]');if(button)button.disabled=true;
+  try{
+    await api('/api/admin-registrations',{method:'POST',body:JSON.stringify({inviter,app_user_id:appUserId,note})});
+    event.currentTarget.reset();
+    await loadRegistrations(true);
+    showToast('App 注册归因已核验并导入','success');
+  }catch(error){showToast(error.message||'导入失败','error');}
+  finally{if(button)button.disabled=false;}
+}
+
+function registrationTierLabel(tier){return tier==='premium'?'尊贵推荐官':(tier==='standard'?'推荐官':'--');}
+function registrationDate(value){if(!value)return '--';const date=new Date(value);return Number.isNaN(date.getTime())?'--':date.toLocaleString('zh-CN');}
+function registrationCount(value){return value===null||value===undefined?'--':Number(value||0).toLocaleString();}
+function registrationMoney(value){return value===null||value===undefined?'--':'$'+Number(value||0).toFixed(2);}
+function renderRegistrationTable(){
+  const body=document.getElementById('registrationTableBody');if(!body||!registrationData)return;
+  const search=(document.getElementById('globalSearch')?.value||'').trim().toLowerCase();
+  const rows=(registrationData.users||[]).filter(user=>!search||String(user.username||'').toLowerCase().includes(search)||String(user.member_id||'').includes(search));
+  body.innerHTML=rows.map(user=>'<tr data-registration-user="'+escapeHtml(user.username)+'"><td><strong>#'+escapeHtml(user.member_id||'--')+'</strong></td><td>'+escapeHtml(user.username||'')+'</td><td>'+escapeHtml(user.source||'legacy')+'</td><td>'+escapeHtml(registrationDate(user.registered_at))+'</td><td>'+escapeHtml(user.invited_by||'--')+'</td><td>'+registrationCount(user.direct_site_invites)+'</td><td>'+registrationCount(user.campaign_invites)+'</td><td><span class="tier-chip '+escapeHtml(user.recommender_tier||'none')+'">'+escapeHtml(registrationTierLabel(user.recommender_tier))+'</span></td><td>'+registrationMoney(user.promotion_income)+'</td><td>'+registrationCount(user.app_new_users)+'</td><td>'+registrationMoney(user.commission_accrued)+'</td></tr>').join('')||'<tr><td colspan="11" class="registration-empty">没有匹配的账户</td></tr>';
+  body.querySelectorAll('[data-registration-user]').forEach(row=>row.addEventListener('click',()=>openRegistrationDetail(row.dataset.registrationUser)));
+}
+
+function openRegistrationDetail(username){
+  const detail=document.getElementById('registrationDetail');if(!detail||!registrationData)return;
+  const user=(registrationData.users||[]).find(item=>item.username===username);if(!user)return;
+  const rows=(user.referrals||[]).map(child=>'<div class="registration-referral-row"><strong>#'+escapeHtml(child.member_id||'--')+'</strong><span>'+escapeHtml(child.username||'')+'</span><span>'+registrationMoney(child.promotion_income)+' 推广</span><span>'+registrationCount(child.app_new_users)+' App 新增读者</span><span>'+registrationMoney(child.commission_accrued)+' 分销</span></div>').join('');
+  detail.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><strong>#'+escapeHtml(user.member_id||'--')+' · '+escapeHtml(user.username||'')+' 的直邀成员</strong><button class="tbtn tbtn-ghost" type="button" data-close-registration-detail>关闭</button></div>'+(rows||'<div class="registration-empty">暂无直邀成员</div>');
+  detail.querySelector('[data-close-registration-detail]')?.addEventListener('click',()=>detail.classList.remove('show'));
+  detail.classList.add('show');
+}
+
+function filterTable(){renderTable();}
+
+function sortTable(key){
+  if(sortKey===key)sortDir*=-1;
+  else{sortKey=key;sortDir=-1;}
+  document.querySelectorAll('.arrow').forEach(e=>e.textContent='');
+  const el=document.getElementById('arrow-'+key);
+  if(el)el.textContent=sortDir===-1?'▼':'▲';
+  renderTable();
+}
+
+/* Member-facing wallet check: what this account's own page shows */
+async function renderMemberView(username, walletKey){
+  const host=document.getElementById('memberViewMetrics');
+  if(!host)return;
+  host.innerHTML='<div class="dm"><div class="v">…</div><div class="l">正在核对用户视角</div></div>';
+  let trace=null;
+  try{ trace=await api('/api/admin-wallet-trace?username='+encodeURIComponent(walletKey)+'&t='+Date.now()); }catch(e){}
+  if(!trace||!trace.success){
+    host.innerHTML='<div class="dm"><div class="v" style="color:#B45309">--</div><div class="l">用户视角暂时取不到</div><div class="hint">稍后重试，或查看后端日志</div></div>';
+    return;
+  }
+  const view=trace.member_facing_wallet||{};
+  const same=Math.abs(Number(view.total_earned||0)-Number((_walletCache[username]||{}).total_earned||0))<0.01;
+  const owners=(trace.owner_spellings||[]).join(' / ')||'—';
+  const review=trace.owners_are_own_spellings?'':'<div class="hint" style="color:#B45309">该账号的钱包拼写未合并，用户页面只显示奖励余额</div>';
+  host.innerHTML=`
+    <div class="dm"><div class="v" style="color:#0F766E;font-weight:800">$${Number(view.total_earned||0).toFixed(2)}</div><div class="l">👤 用户看到的累计收益</div><div class="hint">${same?'与上面的后台数字一致 ✅':'与后台数字不一致 ⚠️'}</div></div>
+    <div class="dm"><div class="v" style="color:#0F766E">$${Number(view.available_balance||0).toFixed(2)}</div><div class="l">👤 用户可提现</div></div>
+    <div class="dm"><div class="v" style="color:#64748B">$${Number(view.withdrawn_total||0).toFixed(2)}</div><div class="l">👤 用户已提现</div></div>
+    <div class="dm"><div class="v" style="color:#334155">${trace.folded_to_single_account?'已合并为一条':'存在多个拼写'}</div><div class="l">钱包记录</div><div class="hint">${escapeHtml(owners)}</div></div>
+    ${review}
+  `;
+}
+
+/* Detail */
+async function openDetail(username){
+  selectedUser=username;
+  renderTable();
+  const d=(allStats.users||{})[username];
+  if(!d)return;
+
+  document.getElementById('detailOverlay').classList.add('show');
+  document.getElementById('detailPanel').classList.add('show');
+  document.getElementById('detailName').textContent=username;
+
+  // Fetch wallet for this user
+  let wallet = _walletCache[username];
+  try{ wallet = await api('/api/admin-user-wallet?username='+encodeURIComponent(userKey(username))+'&t='+Date.now()); _walletCache[username]=wallet; }catch(e){ if(!wallet) wallet={success:false}; }
+  const avail = (wallet && wallet.available_balance!==undefined) ? wallet.available_balance : 0;
+  const frozen = (wallet && wallet.frozen_total!==undefined) ? wallet.frozen_total : 0;
+  const rewardIncome = (wallet && wallet.reward_income_total!==undefined) ? wallet.reward_income_total : ((wallet && wallet.bonus_balance!==undefined) ? wallet.bonus_balance : 0);
+  const legacyCarryover = (wallet && wallet.legacy_earnings_carryover!==undefined) ? wallet.legacy_earnings_carryover : 0;
+  const historicalDelta = (wallet && wallet.historical_earnings_delta!==undefined) ? wallet.historical_earnings_delta : 0;
+  const withdrawn = (wallet && wallet.withdrawn_total!==undefined) ? wallet.withdrawn_total : ((wallet && wallet.approved_total!==undefined) ? wallet.approved_total : 0);
+  const totalEarned = (wallet && wallet.total_earned!==undefined) ? wallet.total_earned : Number((Number(avail||0)+Number(frozen||0)+Number(withdrawn||0)).toFixed(2));
+  const dnIncome = (wallet && wallet.promotion_income_total!==undefined) ? wallet.promotion_income_total : ((wallet && wallet.total_dn_income!==undefined) ? wallet.total_dn_income : (d.income||0));
+  const grossIncome = (wallet && wallet.gross_dn_income!==undefined) ? wallet.gross_dn_income : (d.gross_promotion_income!==undefined ? d.gross_promotion_income : d.income||0);
+  const reconciliationWarning = wallet && wallet.reconciliation_required
+    ? '<div class="metric-group" style="color:#B45309">⚠️ 收益数据待核对：在完成核对前，系统禁止新增批准或历史结算记录</div>'
+    : '';
+  document.getElementById('incomeAdjustmentInput').value = (wallet && wallet.income_adjustment!==undefined) ? wallet.income_adjustment : (d.income_adjustment||0);
+  const grossValue = (wallet && wallet.gross_value!==undefined) ? wallet.gross_value : ((wallet && wallet.gross_dn_income!==undefined) ? wallet.gross_dn_income : (d.income||0));
+  const memberIncome = (wallet && wallet.member_income!==undefined)
+    ? wallet.member_income
+    : Number((Number(dnIncome||0)+Number(legacyCarryover||0)).toFixed(2));
+  const incomeAdjustment = (wallet && wallet.income_adjustment!==undefined) ? Number(wallet.income_adjustment) : Number(d.income_adjustment||0);
+  const grossCount = grossValue>0 ? grossValue : 1;
+  const memberShare = Math.min(100, Math.max(0, memberIncome/grossCount*100));
+  renderMemberView(username, userKey(username));
+  document.getElementById('detailMetrics').innerHTML=`
+    <div class="metric-group">核心三行（毛收入 → 用户收入 → 额外奖励）</div>
+    <div class="dm"><div class="v" style="color:#7C3AED;font-weight:800">$${(grossValue||0).toFixed(2)}</div><div class="l">💎 带来总价值（100%）</div><div class="hint">该推广员带来的全部 CPS 收益，投放报表口径</div></div>
+    <div class="dm"><div class="v" style="color:#16A34A;font-weight:800">$${(memberIncome||0).toFixed(2)}</div><div class="l">📈 用户收入（80% 结算）</div><div class="hint">历史结转 $${(legacyCarryover||0).toFixed(2)} + 结算期后按 80% 折算 $${(dnIncome||0).toFixed(2)}（占毛收入 ${memberShare.toFixed(1)}%）</div></div>
+    <div class="dm"><div class="v" style="color:#10B981;font-weight:800">$${(rewardIncome||0).toFixed(2)}</div><div class="l">🎁 额外奖励</div><div class="hint">签到、活动等奖励余额，不含推广收益</div></div>
+    ${incomeAdjustment?`<div class="dm"><div class="v" style="color:#B45309;font-weight:700">$${incomeAdjustment.toFixed(2)}</div><div class="l">✍️ 财务调整</div><div class="hint">人工核对后补记的金额，单独列出</div></div>`:''}
+    ${reconciliationWarning}
+    <div class="metric-group">发放情况（合计应得 = 可提现 + 审核中 + 已提现）</div>
+    <div class="dm"><div class="v" style="color:#111827;font-weight:800">$${(totalEarned||0).toFixed(2)}</div><div class="l">🧾 合计应得</div><div class="hint">用户收入 + 额外奖励${incomeAdjustment?' + 财务调整':''}</div></div>
+    <div class="dm"><div class="v" style="color:#00A843;font-weight:700">$${(avail||0).toFixed(2)}</div><div class="l">💰 当前可提现</div><div class="hint">扣除已提现和审核中金额</div></div>
+    <div class="dm"><div class="v" style="color:#E6A800">$${(frozen||0).toFixed(2)}</div><div class="l">⏳ 审核中</div><div class="hint">已冻结，尚未打款</div></div>
+    <div class="dm"><div class="v" style="color:#64748B">$${(withdrawn||0).toFixed(2)}</div><div class="l">✅ 已提现</div><div class="hint">已通过或手工登记的历史结算</div></div>
+    <div class="metric-group">流量与转化</div>
+    <div class="dm"><div class="v" style="color:#1565C0">${(d.visits||0).toLocaleString()}</div><div class="l">访问量</div></div>
+    <div class="dm"><div class="v" style="color:#E65100">${d.siteRegistrations===null?'--':(d.siteRegistrations||0).toLocaleString()}</div><div class="l">站内注册</div></div>
+    <div class="dm"><div class="v" style="color:#7C3AED">${(d.appDownloads||d.newUsers||0).toLocaleString()}</div><div class="l">App 新增读者</div></div>
+  `;
+
+  const books=(d.books||[]).filter(b=>b.status==='completed').sort((a,b)=>(b.income||0)-(a.income||0));
+  const renderIds = (src, code, linkId) => {
+    const parts = [];
+    if (src==='both' || src==='link') {
+      const lk = linkId||'';
+      parts.push('🔗 '+escapeHtml(lk.slice(0,10))+(lk.length>10?'…':''));
+    }
+    if (src==='both' || src==='code') {
+      parts.push('#️⃣ '+escapeHtml(code||''));
+    }
+    return parts.join(' · ');
+  };
+  const renderBreakdown = b => {
+    const lines = [];
+    const src = b.source||'link';
+    if (src==='both') {
+      if ((b.linkIncome||0)>0 || (b.linkUv||0)>0) lines.push(`🔗 $${(b.linkIncome||0).toFixed(2)} · ${(b.linkUv||0).toLocaleString()}UV · ${(b.linkNew||0).toLocaleString()}新`);
+      if ((b.codeIncome||0)>0 || (b.codeUv||0)>0) lines.push(`#️⃣ $${(b.codeIncome||0).toFixed(2)} · ${(b.codeUv||0).toLocaleString()}UV · ${(b.codeNew||0).toLocaleString()}新`);
+    }
+    return lines.join('<br>');
+  };
+  document.getElementById('bookList').innerHTML='<h4>📚 推广书籍（按收入排序）</h4>'+
+    books.map(b=>{
+      const bd = renderBreakdown(b);
+      return `
+      <div class="book-item">
+        ${b.cover?`<img class="book-cover" src="${escapeHtml(b.cover)}" onerror="this.style.display='none'">`:'<div class="book-cover" style="display:flex;align-items:center;justify-content:center;font-size:16px">📖</div>'}
+        <div class="book-info">
+          <div class="book-title">${escapeHtml(b.bookName||b.title||'Unknown')}</div>
+          <div class="book-code" style="font-size:11px;color:var(--dim);font-family:monospace">${renderIds(b.source,b.code,b.linkId)}</div>
+          ${bd?`<div class="book-breakdown" style="font-size:11px;color:var(--dim);margin-top:2px;line-height:1.4">${bd}</div>`:''}
+        </div>
+        <div class="book-stats">
+          <div class="bi">$$${(b.income||b.dn_income||0).toFixed(2)}</div>
+          <div class="bv">${(b.visits||b.pull_uv||0).toLocaleString()} UV · ${(b.new_users||b.newUsers||0).toLocaleString()} 新</div>
+        </div>
+      </div>
+    `;}).join('');
+
+  drawTrendChart(username);
+}
+
+function previewNetIncome(value){return Math.round((Number(value)||0)*0.8*100)/100;}
+function previewMoney(value){return '$'+(Number(value)||0).toFixed(2);}
+function renderUserPreview(username,wallet,stats){
+  wallet=wallet||{};stats=stats||{};
+  const adjustment=Number(stats.income_adjustment||0);
+  const sourceGross=Math.max(0,Number(stats.income_dn||stats.total_income||0)-adjustment);
+  const netPromotion=Number((previewNetIncome(sourceGross)+adjustment).toFixed(2));
+  const available=Number(wallet.withdrawable_balance??wallet.available_balance??0);
+  const totalEarned=Number(wallet.total_earned??0);
+  const withdrawn=Number(wallet.withdrawn_total??wallet.approved_total??0);
+  const pending=Number(wallet.pending_withdrawal_total??wallet.pending_total??0);
+  const books=Array.isArray(stats.books)?stats.books:[];
+  const performerCount=books.reduce((sum,b)=>sum+Number(b.assetCount||0),0)||books.length;
+  document.getElementById('userPreviewTitle').textContent=username+' · 用户界面预览';
+  document.getElementById('userPreviewSubtitle').textContent='只读预览 · 钱包余额与用户端一致 · 推广收入按 80% 展示';
+  document.getElementById('upNetIncome').textContent=previewMoney(netPromotion);
+  document.getElementById('upAvailable').textContent=previewMoney(available);
+  document.getElementById('upTotalEarned').textContent=previewMoney(totalEarned);
+  document.getElementById('upWithdrawn').textContent=previewMoney(withdrawn);
+  document.getElementById('userPreviewMetrics').innerHTML=[
+    ['Net income (80%)',previewMoney(netPromotion)],
+    ['New users',Number(stats.total_new||0).toLocaleString()],
+    ['Visits',Number(stats.total_visits||0).toLocaleString()],
+    ['Books',books.length.toLocaleString()],
+    ['Promo assets',Number(performerCount||0).toLocaleString()],
+    ['Pending',previewMoney(pending)]
+  ].map(([label,value])=>'<div class="up-metric"><strong>'+escapeHtml(value)+'</strong><span>'+escapeHtml(label)+'</span></div>').join('');
+  const dailyMap=stats.income_daily||{};
+  const dates=Object.keys(dailyMap).sort().slice(-14);
+  const chart=document.getElementById('userPreviewChart');
+  if(!dates.length){chart.innerHTML='<div class="up-empty">No data</div>';}
+  else{
+    const maxValue=Math.max(...dates.map(d=>previewNetIncome(dailyMap[d])),0.01);
+    chart.innerHTML=dates.map(d=>{const value=previewNetIncome(dailyMap[d]);const h=Math.max(4,Math.round(value/maxValue*100));return '<div class="up-bar-wrap" title="'+escapeHtml(d)+' · '+previewMoney(value)+'"><div class="up-bar" style="height:'+h+'%"></div><span>'+escapeHtml(String(d).slice(5))+'</span></div>';}).join('');
+  }
+  const dailyRows=Array.isArray(stats.daily_income)?stats.daily_income.slice().sort((a,b)=>String(b.date).localeCompare(String(a.date))).slice(0,10):[];
+  const dailyHost=document.getElementById('userPreviewDaily');
+  if(!dailyRows.length){dailyHost.innerHTML='<div class="up-empty">No data</div>';}
+  else{
+    dailyHost.innerHTML='<table class="up-table"><thead><tr><th>Date</th><th>Net income</th><th>Visits</th><th>New</th></tr></thead><tbody>'+dailyRows.map(row=>'<tr><td>'+escapeHtml(row.date||'--')+'</td><td>'+previewMoney(previewNetIncome(row.income))+'</td><td>'+Number(row.visits||0).toLocaleString()+'</td><td>'+Number(row.new_users||0).toLocaleString()+'</td></tr>').join('')+'</tbody></table>';
+  }
+  const sortedBooks=books.slice().sort((a,b)=>previewNetIncome(b.income??b.dn_income)-previewNetIncome(a.income??a.dn_income));
+  document.getElementById('userPreviewBooksCount').textContent=sortedBooks.length+' books';
+  const booksHost=document.getElementById('userPreviewBooks');
+  booksHost.innerHTML=sortedBooks.length?sortedBooks.map(b=>{const net=previewNetIncome(b.income??b.dn_income);return '<div class="up-book"><div><div class="up-book-title">'+escapeHtml(b.bookName||b.title||'Unknown')+'</div><div class="up-book-sub">'+escapeHtml(b.code||b.linkId||'N/A')+' · '+Number(b.visits||b.pull_uv||0).toLocaleString()+' visits · '+Number(b.new_users||b.newUsers||0).toLocaleString()+' new</div></div><div class="up-book-money">'+previewMoney(net)+'<span>Net (80%)</span></div></div>';}).join(''):'<div class="up-empty">No data</div>';
+}
+async function openUserPreview(){
+  if(!selectedUser)return;
+  const overlay=document.getElementById('userPreviewOverlay');
+  overlay.classList.add('show');
+  document.getElementById('userPreviewTitle').textContent=selectedUser+' · 用户界面预览';
+  document.getElementById('userPreviewSubtitle').textContent='正在加载用户端数据...';
+  try{
+    const walletKey=userKey(selectedUser);
+    const [wallet,stats]=await Promise.all([
+      api('/api/admin-user-wallet?username='+encodeURIComponent(walletKey)+'&t='+Date.now()),
+      api('/api/admin-my-stats?username='+encodeURIComponent(selectedUser)+'&t='+Date.now())
+    ]);
+    renderUserPreview(selectedUser,wallet,stats);
+  }catch(error){
+    document.getElementById('userPreviewSubtitle').textContent='加载失败：'+(error.message||'请稍后重试');
+  }
+}
+function closeUserPreview(){document.getElementById('userPreviewOverlay').classList.remove('show');}
+document.addEventListener('keydown',function(event){if(event.key==='Escape')closeUserPreview();});
+
+async function saveIncomeAdjustment(){
+  if(!selectedUser)return;
+  const input=document.getElementById('incomeAdjustmentInput');
+  const amount=Number(input.value);
+  if(!Number.isFinite(amount)){alert('请输入有效金额');return;}
+  const note=prompt('调整备注（可选）：','')||'';
+  try{
+    const r=await fetch(API_BASE+'/api/admin-adjustments',{method:'POST',headers:{Authorization:'Bearer '+adminToken,'Content-Type':'application/json'},body:JSON.stringify({username:userKey(selectedUser),amount,note})});
+    const data=await r.json();
+    if(!data.success)throw new Error(data.error||'保存失败');
+    const d=allStats.users[selectedUser];
+    if(d){const source=d.source_income===undefined?d.income-(d.income_adjustment||0):d.source_income;d.source_income=source;d.income_adjustment=data.adjustment.amount;d.income=Number((source+data.adjustment.amount).toFixed(2));}
+    await loadAllWallets();
+    renderOverview();renderTable();
+    if(_walletCache[selectedUser])openDetail(selectedUser);
+  }catch(e){alert('保存失败: '+e.message);}
+}
+
+async function resetSelectedPassword(){
+  if(!selectedUser)return;
+  const username=userKey(selectedUser);
+  const password=prompt('为 '+username+' 设置新密码（至少 8 位，含字母和数字）：','');
+  if(password===null)return;
+  if(!/[A-Za-z]/.test(password)||!/[0-9]/.test(password)||password.length<8||password.length>128){alert('密码至少 8 位，且必须包含字母和数字');return;}
+  const confirmPassword=prompt('请再次输入新密码确认：','');
+  if(confirmPassword===null)return;
+  if(password!==confirmPassword){alert('两次输入的密码不一致');return;}
+  try{
+    await api('/api/admin-reset-password',{method:'POST',body:JSON.stringify({username,password})});
+    alert('密码已重置成功');
+  }catch(error){alert('密码重置失败：'+(error.message||'请稍后重试'));}
+}
+
+function closeDetail(){
+  selectedUser=null;
+  document.getElementById('detailOverlay').classList.remove('show');
+  document.getElementById('detailPanel').classList.remove('show');
+  renderTable();
+}
+
+async function drawTrendChart(username){
+  const canvas=document.getElementById('trendCanvas');
+  const ctx=canvas.getContext('2d');
+  canvas.width=canvas.parentElement.clientWidth-36;
+  canvas.height=160;
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle='#ccc';ctx.font='13px sans-serif';
+  ctx.fillText('加载中...',10,80);
+
+  try{
+    const d=await api('/api/admin-my-stats?username='+encodeURIComponent(username)+'&t='+Date.now());
+    renderDailyIncome(d.daily_income||[]);
+    if(d.trend&&d.trend.length>0){
+      drawChart(ctx,canvas,d.trend);
+    } else if(d.income_daily||d.visits_daily){
+      // Build trend from daily data
+      const dailyMap={};
+      for(const[date,v]of Object.entries(d.income_daily||{})){if(!dailyMap[date])dailyMap[date]={income:0,visits:0};dailyMap[date].income=v;}
+      for(const[date,v]of Object.entries(d.visits_daily||{})){if(!dailyMap[date])dailyMap[date]={income:0,visits:0};dailyMap[date].visits=v;}
+      const trend=Object.entries(dailyMap).sort(([a],[b])=>a.localeCompare(b)).map(([date,v])=>({date,income:v.income,visits:v.visits}));
+      if(trend.length>0) drawChart(ctx,canvas,trend);
+      else{ctx.clearRect(0,0,canvas.width,canvas.height);ctx.fillStyle='#999';ctx.font='13px sans-serif';ctx.fillText('暂无趋势数据',10,80);}
+    } else {
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      ctx.fillStyle='#999';ctx.font='13px sans-serif';
+      ctx.fillText('暂无趋势数据',10,80);
+    }
+  }catch(e){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle='#999';ctx.font='13px sans-serif';
+    ctx.fillText('趋势数据加载失败',10,80);
+  }
+}
+
+function drawChart(ctx,canvas,trend){
+  const W=canvas.width,H=canvas.height;
+  const pad={t:20,r:10,b:30,l:50};
+  const cw=W-pad.l-pad.r,ch=H-pad.t-pad.b;
+  ctx.clearRect(0,0,W,H);
+
+  const incomeData=trend.map(t=>t.income||0);
+  const visitData=trend.map(t=>t.visits||0);
+  const maxI=Math.max(...incomeData,0.01);
+  const maxV=Math.max(...visitData,1);
+  const n=trend.length;
+
+  // Grid
+  ctx.strokeStyle='#f0f0f0';ctx.lineWidth=1;
+  for(let i=0;i<=4;i++){
+    const y=pad.t+ch*(1-i/4);
+    ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(W-pad.r,y);ctx.stroke();
+    ctx.fillStyle='#bbb';ctx.font='10px sans-serif';ctx.textAlign='right';
+    ctx.fillText('$'+(maxI*i/4).toFixed(1),pad.l-6,y+3);
+  }
+  // X labels
+  ctx.textAlign='center';ctx.fillStyle='#bbb';
+  const step=Math.max(1,Math.floor(n/7));
+  for(let i=0;i<n;i+=step){
+    const x=pad.l+cw*i/(n-1||1);
+    ctx.fillText(trend[i].date?.slice(5)||'',x,H-6);
+  }
+
+  // Income line
+  ctx.strokeStyle='#00C853';ctx.lineWidth=2.5;ctx.lineJoin='round';ctx.beginPath();
+  for(let i=0;i<n;i++){
+    const x=pad.l+cw*i/(n-1||1);
+    const y=pad.t+ch*(1-incomeData[i]/maxI);
+    i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+  }
+  ctx.stroke();
+
+  // Visit line
+  ctx.strokeStyle='#2979FF';ctx.lineWidth=1.5;ctx.setLineDash([5,4]);ctx.beginPath();
+  for(let i=0;i<n;i++){
+    const x=pad.l+cw*i/(n-1||1);
+    const y=pad.t+ch*(1-visitData[i]/maxV);
+    i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+  }
+  ctx.stroke();ctx.setLineDash([]);
+
+  // Legend
+  ctx.fillStyle='#00C853';ctx.fillRect(pad.l,4,14,3);ctx.beginPath();ctx.arc(pad.l+7,5.5,3,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='#999';ctx.font='10px sans-serif';ctx.textAlign='left';
+  ctx.fillText('收入',pad.l+20,9);
+  ctx.fillStyle='#2979FF';ctx.fillRect(pad.l+60,4,14,3);
+  ctx.fillStyle='#999';ctx.fillText('访问',pad.l+80,9);
+}
+
+/* Anonymous */
+function buildUserOptions(selected){
+  const users=Object.keys(allStats.users||{}).sort();
+  return '<option value="">-- 选择KOC --</option>'+users.map(u=>`<option value="${escapeHtml(u)}"${u===selected?' selected':''}>${escapeHtml(u)}</option>`).join('');
+}
+
+async function assignOne(code, linkId, username, btn){
+  if(!username){alert('请先选择KOC');return;}
+  btn.disabled=true;btn.textContent='分配中...';
+  try{
+    const identifier=code||linkId;
+    if(!identifier)throw new Error('缺少可分配的推广标识');
+    await api('/api/admin-bulk-assign',{method:'POST',body:JSON.stringify({username,codes:[String(identifier)]})});
+    btn.textContent='✓ 已分配';
+    btn.style.background='var(--green)';btn.style.color='#fff';
+    setTimeout(()=>showAnonModal(),1000);
+  }catch(e){
+    btn.disabled=false;btn.textContent='分配';
+    alert('分配失败: '+(e.message||e));
+  }
+}
+
+function getAdStat(identifier){
+  if(!allAdStats||!identifier)return{uv:0,dn:0};
+  const id=String(identifier);
+  for(const [aid,det]of Object.entries(allAdStats)){
+    if(aid===id||(id.length>=8&&aid.startsWith(id.slice(0,8)))){
+      return{uv:Math.round(det.stats?.pull_uv||0),dn:det.stats?.dn_income||0};
+    }
+  }
+  return{uv:0,dn:0};
+}
+
+let allAdStats=null;
+
+async function showAnonModal(){
+  const tbody=document.getElementById('anonModalBody');
+  const countEl=document.getElementById('anonCount');
+  tbody.innerHTML='<tr><td colspan="7" style="color:var(--dim)">加载中...</td></tr>';
+  try{
+    const d = await api('/api/admin-kv-dump');
+    if(!allAdStats){
+      try{
+        const ad=await fetch('https://novelflow.top/ad_id_details.json?_='+Date.now()).then(r=>r.json());
+        allAdStats=ad.ad_ids||{};
+      }catch(e){allAdStats={};}
+    }
+    const rows=[];
+    if(d.submissions){
+      for(const[key,val]of Object.entries(d.submissions)){
+        if(key.startsWith('_'))continue;
+        const entry=typeof val==='string'?JSON.parse(val):val;
+        if((entry.discordUsername||entry.username)==='Anonymous'&&entry.status==='completed'){
+          const code = entry.code && entry.code!=='N/A' ? entry.code : '';
+          const linkId = entry.linkId || '';
+          const stat = getAdStat(linkId||code||key);
+          rows.push({...entry,_key:key,_code:code,_linkId:linkId,_uv:stat.uv,_dn:stat.dn});
+        }
+      }
+    }
+    rows.sort((a,b)=>b._dn-a._dn||b._uv-a._uv);
+    countEl.textContent=rows.length;
+    tbody.innerHTML=rows.map(r=>{
+      const isLink = !r._code || r._code.length>10;
+      const typeLabel = isLink?'🔗 Link':'#️⃣ Code';
+      const idDisplay = isLink?(r._linkId?r._linkId.slice(0,12)+'…':r._key):r._code;
+      const bookName = r.bookName||r.matchedBookName||'?';
+      return `<tr>
+        <td>${typeLabel}</td>
+        <td style="font-family:monospace;font-size:12px">${escapeHtml(idDisplay)}</td>
+        <td>${escapeHtml(bookName)}</td>
+        <td style="text-align:right">${r._uv||'–'}</td>
+        <td style="text-align:right">${r._dn>0?'$'+r._dn.toFixed(2):'–'}</td>
+        <td><select class="assign-sel" data-code="${escapeHtml(r._code||'')}" data-link="${escapeHtml(r._linkId||'')}">${buildUserOptions('')}</select></td>
+        <td><button class="btn-sm" onclick="assignOne(this.dataset.code,this.dataset.link,this.closest('tr').querySelector('select').value,this)">分配</button></td>
+      </tr>`;
+    }).join('')||'<tr><td colspan="7" style="color:var(--dim)">无匿名链接</td></tr>';
+  }catch(e){
+    tbody.innerHTML=`<tr><td colspan="7" style="color:var(--red)">加载失败: ${escapeHtml(e.message||String(e))}</td></tr>`;
+  }
+  document.getElementById('anonModal').classList.add('show');
+}
+
+
+function closeModal(id){document.getElementById(id).classList.remove('show');}
+
+/* CSV */
+function exportCSV(){
+  if(!allStats||!allStats.users)return;
+  const rows=[['User','Total Earned','Promotion Earnings','Reward Earnings','Historical Carryover','Income Adjustment','Gross Attributed Earnings','Ready to Withdraw','Pending Withdrawal','Approved or Settled','Visits','Unique','New Users','Links']];
+  for(const[u,d]of Object.entries(allStats.users)){
+    const wallet=_walletCache[u]||{};
+    rows.push([u,Number(wallet.total_earned||0).toFixed(2),Number(wallet.promotion_income_total||0).toFixed(2),Number(wallet.reward_income_total||0).toFixed(2),Number(wallet.legacy_earnings_carryover||0).toFixed(2),Number(wallet.income_adjustment||0).toFixed(2),Number(wallet.gross_dn_income??d.gross_promotion_income??0).toFixed(2),Number(wallet.withdrawable_balance||0).toFixed(2),Number(wallet.pending_withdrawal_total||0).toFixed(2),Number(wallet.withdrawn_total||0).toFixed(2),d.visits||0,d.unique||0,d.newUsers||0,d.completedLinks||0]);
+  }
+  const csvCell=value=>{let text=String(value??'');if(/^[=+\-@]/.test(text))text="'"+text;return '"'+text.replace(/"/g,'""')+'"';};
+  const csv=rows.map(r=>r.map(csvCell).join(',')).join('\n');
+  const blob=new Blob(['\uFEFF',csv],{type:'text/csv;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download='novelflow_koc_'+new Date().toISOString().slice(0,10)+'.csv';a.click();
+}
+
+let leaderboardMetric='income';
+function closeFeature(id){document.getElementById(id).classList.remove('show');}
+function openLeaderboard(){document.getElementById('leaderboardOverlay').classList.add('show');renderLeaderboard(leaderboardMetric);}
+function renderLeaderboard(metric){
+  leaderboardMetric=metric;
+  document.querySelectorAll('[data-rank]').forEach(b=>b.classList.toggle('active',b.dataset.rank===metric));
+  const labels={income:'收益',visits:'访问量',newUsers:'新增用户'};
+  const suffix=metric==='income'?'$':'';
+  const metricValue=d=>metric==='income'?Number(d.total_earned)||0:Number(d[metric])||0;
+  const users=Object.entries((allStats&&allStats.users)||{}).sort((a,b)=>metricValue(b[1])-metricValue(a[1])).slice(0,20);
+  document.getElementById('leaderboardBody').innerHTML=users.map(([u,d],i)=>`<div class="rank-row"><div class="rank-no">${i+1}</div><div><div class="rank-name">${escapeHtml(u)}</div><div class="rank-sub">${(d.completedLinks||0)}/${(d.totalLinks||0)} 链接</div></div><div class="rank-value">${suffix}${metric==='income'?metricValue(d).toFixed(2):metricValue(d).toLocaleString()}</div><div class="rank-sub">${(d.visits||0).toLocaleString()} 访问</div><div class="rank-sub">${(d.newUsers||0).toLocaleString()} 新用户</div></div>`).join('')||'<div class="wd-empty">暂无数据</div>';
+  document.getElementById('leaderboardUpdated').textContent=allStats&&allStats.last_updated?'数据更新时间：'+new Date(allStats.last_updated).toLocaleString('zh-CN'):'';
+}
+async function refreshLeaderboard(){await loadAllData();renderLeaderboard(leaderboardMetric);}
+async function openEquityCodes(){
+  document.getElementById('equityOverlay').classList.add('show');
+  document.getElementById('equityBody').innerHTML='<div class="wd-empty">加载中...</div>';
+  try{
+    const d=await api('/api/admin-equity-codes');
+    const s=d.summary||{};
+    document.getElementById('equitySummary').innerHTML=[['总权益码',s.total||0],['有效',s.active||0],['已过期',s.expired||0],['总访问',(s.visits||0).toLocaleString()],['带来收益','$'+(s.income||0).toFixed(2)]].map(x=>`<div class="code-stat"><div class="v">${x[1]}</div><div class="l">${x[0]}</div></div>`).join('');
+    const rows=Array.isArray(d.codes)?d.codes:[];
+    document.getElementById('equityBody').innerHTML='<table class="code-table"><thead><tr><th>权益码</th><th>用户</th><th>书籍</th><th>状态</th><th>访问</th><th>新增</th><th>收益</th><th>有效期至</th></tr></thead><tbody>'+rows.map(c=>`<tr><td>${escapeHtml(c.code||'-')}</td><td>${escapeHtml(c.username||'-')}</td><td>${escapeHtml(c.bookTitle||c.bookId||'-')}</td><td><span class="code-status ${escapeHtml(c.status||'active')}">${escapeHtml(c.status||'active')}</span></td><td>${(c.usage&&c.usage.visits||0).toLocaleString()}</td><td>${(c.usage&&c.usage.new_users||0).toLocaleString()}</td><td>$${(c.usage&&c.usage.income||0).toFixed(2)}</td><td>${c.endTime?new Date(Number(c.endTime)).toLocaleString('zh-CN'):'-'}</td></tr>`).join('')+'</tbody></table>';
+  }catch(e){document.getElementById('equityBody').innerHTML='<div class="wd-empty" style="color:var(--red)">加载失败: '+escapeHtml(e.message)+'</div>';}
+}
+
+let registrationModalTab='website';
+async function openRegistrations(){
+  document.getElementById('registrationOverlay').classList.add('show');
+  document.getElementById('registrationBody').innerHTML='<div class="wd-empty">加载中...</div>';
+  try{
+    const data=await api('/api/admin-registrations');
+    document.getElementById('registrationSummary').innerHTML=[['网站注册',data.summary?.website_registrations||0],['专属链接注册',data.summary?.referred_website_registrations||0],['核验 App 注册',data.summary?.verified_app_registrations||0]].map(item=>'<div class="code-stat"><div class="v">'+Number(item[1]).toLocaleString()+'</div><div class="l">'+item[0]+'</div></div>').join('');
+    renderRegistrationModal(data);
+  }catch(error){document.getElementById('registrationBody').innerHTML='<div class="wd-empty" style="color:var(--red)">加载失败: '+escapeHtml(error.message)+'</div>';}
+}
+function renderRegistrationModal(data){
+  const rows=registrationModalTab==='app'?(data.app_referrals||[]):(data.website_registrations||[]);
+  const head=registrationModalTab==='app'?'<tr><th>邀请人</th><th>NovelFlow App User ID</th><th>核验时间</th><th>核验人</th><th>状态</th><th>备注</th></tr>':'<tr><th>网站用户</th><th>用户 ID</th><th>注册时间</th><th>来源</th><th>邀请人</th><th>邀请码</th></tr>';
+  const body=registrationModalTab==='app'?rows.map(row=>'<tr><td>'+escapeHtml(row.inviter||'-')+'</td><td>'+escapeHtml(row.app_user_id||'-')+'</td><td>'+escapeHtml(row.verified_at?new Date(row.verified_at).toLocaleString('zh-CN'):'-')+'</td><td>'+escapeHtml(row.verified_by||'-')+'</td><td>'+escapeHtml(row.status||'verified')+'</td><td>'+escapeHtml(row.note||'-')+'</td></tr>').join(''):rows.map(row=>'<tr><td>'+escapeHtml(row.username||'-')+'</td><td>'+escapeHtml(row.member_id||'-')+'</td><td>'+escapeHtml(row.registered_at?new Date(row.registered_at).toLocaleString('zh-CN'):'-')+'</td><td>'+escapeHtml(row.source||'-')+'</td><td>'+escapeHtml(row.inviter||'-')+'</td><td>'+escapeHtml(row.referral_code||'-')+'</td></tr>').join('');
+  document.getElementById('registrationBody').innerHTML='<div class="registration-table-wrap"><table class="code-table registration-table"><thead>'+head+'</thead><tbody>'+body+'</tbody></table></div>'+(rows.length?'':'<div class="wd-empty">暂无数据</div>');
+  document.querySelectorAll('[data-registration-tab]').forEach(button=>button.onclick=()=>{registrationModalTab=button.dataset.registrationTab;document.querySelectorAll('[data-registration-tab]').forEach(tab=>tab.classList.toggle('active',tab.dataset.registrationTab===registrationModalTab));renderRegistrationModal(data);});
+}
+async function submitAppReferralFromModal(event){
+  event.preventDefault();
+  const inviter=document.getElementById('appReferralModalInviter').value.trim();
+  const appUserId=document.getElementById('appReferralModalUserId').value.trim().toLowerCase();
+  const note=document.getElementById('appReferralModalNote').value.trim();
+  if(!/^[a-f0-9]{24}$/.test(appUserId)){showToast('请输入 24 位 App User ID','error');return;}
+  try{await api('/api/admin-registrations',{method:'POST',body:JSON.stringify({inviter,app_user_id:appUserId,note})});document.getElementById('appReferralModalForm').reset();await openRegistrations();showToast('App 注册归因已核验并导入','success');}catch(error){showToast(error.message||'导入失败','error');}
+}
+
+/* Auto refresh */
+setInterval(()=>{if(adminToken){loadAllData();pollWithdrawalBadge();}},300000);
+setInterval(()=>{if(adminToken&&document.getElementById('monitorSection'))loadMonitoring();},120000);
+
+/* ========== Withdrawals Review ========== */
+let wdData = null;
+let wdTab = 'pending';
+
+async function loadWithdrawals(status) {
+  if (status) wdTab = status;
+  const list = document.getElementById('wdList');
+  if (list) list.innerHTML = '<div class="wd-empty">加载中...</div>';
+  try {
+    const d = await api('/api/admin-withdrawals?status=' + wdTab);
+    if (!d.success) throw new Error(d.error || 'Failed');
+    wdData = d;
+    renderWd();
+  } catch(e) {
+    if (list) list.innerHTML = '<div class="wd-empty" style="color:var(--red)">加载失败: ' + escapeHtml(e.message) + '</div>';
+  }
+}
+
+function renderWd() {
+  const d = wdData;
+  if (!d) return;
+  // Stats
+  const s = d.summary || {};
+  document.getElementById('wdSPendC').textContent = s.pending_count ?? 0;
+  document.getElementById('wdSPendAmt').textContent = '$' + (s.pending_amount ?? 0).toFixed(2);
+  document.getElementById('wdSApprC').textContent = s.approved_count ?? 0;
+  document.getElementById('wdSRejC').textContent = s.rejected_count ?? 0;
+  // Badge
+  const badge = document.getElementById('wdBadge');
+  if (badge) {
+    const pc = s.pending_count ?? 0;
+    if (pc > 0) { badge.style.display = 'inline-block'; badge.textContent = pc > 99 ? '99+' : pc; }
+    else badge.style.display = 'none';
+  }
+  // Tabs
+  document.querySelectorAll('.wd-tab').forEach(t => t.classList.toggle('active', t.dataset.wdTab === wdTab));
+  // List
+  const list = document.getElementById('wdList');
+  const items = Array.isArray(d.withdrawals) ? d.withdrawals : [];
+  if (!items.length) {
+    const labels = {pending:'暂无待审核申请',approved:'暂无已通过记录',rejected:'暂无已拒绝记录',all:'暂无提现记录'};
+    list.innerHTML = '<div class="wd-empty">' + (labels[wdTab]||'无数据') + '</div>';
+    return;
+  }
+  list.innerHTML = items.map(w => {
+    const rawStatus = String(w.status || 'pending').toLowerCase();
+    const st = ['pending','approved','rejected'].includes(rawStatus) ? rawStatus : 'unknown';
+    const when = w.created_at ? new Date(w.created_at).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}) : '';
+    const proc = w.processed_at ? ('<br><span style="color:var(--dim)">by '+escapeHtml(w.processed_by||'')+' · '+new Date(w.processed_at).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'})+'</span>') : '';
+    const net = w.net_amount != null ? Number(w.net_amount) : (Number(w.amount)*0.95);
+    const fee = w.fee != null ? Number(w.fee) : (Number(w.amount)*0.05);
+    const sourceLabel = w.source === 'manual_payout' ? '<span style="display:inline-block;margin-top:4px;padding:2px 6px;border-radius:5px;background:#EDE9FE;color:#6D28D9;font-size:10px;font-weight:700">历史结算登记</span>' : '';
+    const note = w.admin_note ? ('<div style="font-size:11px;color:var(--dim);margin-top:4px">📝 ' + escapeHtml(w.admin_note) + '</div>') : '';
+    const username = escapeHtml(w.username || '');
+    const requestId = escapeHtml(w.id || '');
+    const actions = st === 'pending'
+      ? '<div class="wd-actions"><button class="wd-btn wd-btn-ok" data-wd-action="approve" data-username="'+username+'" data-request-id="'+requestId+'">通过</button><button class="wd-btn wd-btn-no" data-wd-action="reject" data-username="'+username+'" data-request-id="'+requestId+'">拒绝</button></div>'
+      : '<span class="wd-status '+st+'">'+st+'</span>'+proc;
+    return '<div class="wd-row">' +
+      '<div class="u">' + username + '<small>' + escapeHtml(when) + '</small>' + sourceLabel + note + '</div>' +
+      '<div class="amt">$'+Number(w.amount).toFixed(2)+'<small>net $'+net.toFixed(2)+' · fee $'+fee.toFixed(2)+'</small></div>' +
+      '<div class="acct">'+(w.payment_account?escapeHtml(w.payment_account):'<span style="color:var(--dim)">—</span>')+'</div>' +
+      '<div><span class="wd-status '+st+'">'+st+'</span>'+proc+'</div>' +
+      '<div style="text-align:right">'+(st==='pending'?actions:(st==='approved'?'<button class="wd-btn wd-btn-note" data-wd-edit="true" data-username="'+username+'" data-request-id="'+requestId+'">编辑金额</button>':''))+'</div>' +
+    '</div>';
+  }).join('');
+  list.querySelectorAll('[data-wd-action]').forEach(button=>button.addEventListener('click',()=>wdAction(button.dataset.username,button.dataset.requestId,button.dataset.wdAction)));
+  list.querySelectorAll('[data-wd-edit]').forEach(button=>button.addEventListener('click',()=>editWithdrawal(button.dataset.username,button.dataset.requestId)));
+}
+
+function switchWdTab(tab) {
+  wdTab = tab;
+  loadWithdrawals(tab);
+}
+
+function openWithdrawalsModal() {
+  document.getElementById('wdOverlay').classList.add('show');
+  wdTab = 'pending';
+  loadWithdrawals('pending');
+}
+function closeWdModal() {
+  document.getElementById('wdOverlay').classList.remove('show');
+}
+
+async function wdAction(username, requestId, action) {
+  let note = '';
+  if (action === 'reject') {
+    note = prompt('拒绝原因（可选，用户不可见）:', '') || '';
+  }
+  const label = action === 'approve' ? '通过' : '拒绝';
+  if (!confirm('确认'+label+'用户 '+username+' 的提现申请 $'+(wdData?.withdrawals?.find(w=>w.id===requestId)?.amount?.toFixed(2)||'?')+'？')) return;
+  try {
+    const r = await fetch(API_BASE+'/api/admin-withdrawals',{
+      method:'POST',
+      headers:{Authorization:'Bearer '+adminToken,'Content-Type':'application/json'},
+      body:JSON.stringify({action, username, request_id: requestId, note})
+    });
+    if (r.status===401){doLogout();return;}
+    const d = await r.json();
+    if (!d.success) throw new Error(d.error||'操作失败');
+    if (typeof showToast === 'function') showToast('已'+label, 'success');
+    else alert('已'+label);
+    loadWithdrawals();
+    pollWithdrawalBadge();
+  } catch(e) {
+    alert('操作失败: ' + e.message);
+  }
+}
+
+async function editWithdrawal(username, requestId) {
+  const item = wdData && wdData.withdrawals && wdData.withdrawals.find(w => w.id === requestId);
+  if (!item) return;
+  const raw = prompt('已提现金额（USD）', Number(item.amount).toFixed(2));
+  if (raw === null) return;
+  const amount = Number(raw);
+  if (!Number.isFinite(amount) || amount <= 0) { alert('请输入大于 0 的金额'); return; }
+  const note = prompt('管理员备注（可选）', item.admin_note || '');
+  if (note === null) return;
+  try {
+    const r = await fetch(API_BASE+'/api/admin-withdrawals', { method:'POST', headers:{Authorization:'Bearer '+adminToken,'Content-Type':'application/json'}, body:JSON.stringify({action:'update',username,request_id:requestId,amount,note}) });
+    const d = await r.json();
+    if (!d.success) throw new Error(d.error || '更新失败');
+    alert('已更新提现金额');
+    loadWithdrawals();
+    loadAllData();
+  } catch (e) { alert('更新失败: '+e.message); }
+}
+
+async function pollWithdrawalBadge() {
+  if (!adminToken) return;
+  try {
+    const d = await api('/api/admin-withdrawals?status=pending');
+    if (d && d.summary) {
+      const badge = document.getElementById('wdBadge');
+      if (badge) {
+        const pc = d.summary.pending_count || 0;
+        if (pc > 0) { badge.style.display='inline-block'; badge.textContent = pc > 99 ? '99+' : pc; }
+        else badge.style.display='none';
+      }
+    }
+  } catch(_) {}
+}
+// Poll badge every 60s after login
+setInterval(()=>{ if(adminToken) pollWithdrawalBadge(); }, 60000);
+</script>
+</body>
+</html>

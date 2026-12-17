@@ -1,0 +1,119 @@
+name: NovelFlow data pipeline
+
+on:
+  schedule:
+    - cron: "47 0,2,6-22/2 * * *"
+    - cron: "47 4 * * *"
+  pull_request:
+    paths:
+      - ".github/workflows/pipeline.yml"
+      - "*.py"
+      - "requirements.txt"
+      - "tests/**"
+  workflow_dispatch:
+    inputs:
+      push:
+        description: Push generated dashboard data after validation
+        required: true
+        type: boolean
+        default: false
+      backfill:
+        description: Reread all history from February 1, 2026
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: novelflow-data-pipeline
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out automation
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run offline safety tests
+        run: python -m unittest discover -s tests -v
+
+  pipeline:
+    if: github.event_name != 'pull_request'
+    needs: validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Check out automation
+        uses: actions/checkout@v4
+
+      - name: Check out dashboard
+        uses: actions/checkout@v4
+        with:
+          repository: loboscantante849-coder/novelflow-dashboard
+          path: dashboard
+          ssh-key: ${{ secrets.DASHBOARD_DEPLOY_KEY }}
+
+      - name: Restore pipeline cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            dashboard/unified_funnel_dt_adid.csv
+            dashboard/unified_funnel_by_adid.csv
+            dashboard/unified_funnel_by_date.csv
+            dashboard/unified_funnel_metadata.json
+          key: novelflow-funnel-${{ github.run_id }}
+          restore-keys: |
+            novelflow-funnel-
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run offline safety tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Read production attribution
+        env:
+          ATTRIBUTION_SSH_KEY: ${{ secrets.ATTRIBUTION_SSH_KEY }}
+          ATTRIBUTION_KNOWN_HOSTS: ${{ vars.ATTRIBUTION_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          umask 077
+          ssh_dir="$(mktemp -d)"
+          trap 'rm -rf "$ssh_dir"' EXIT
+          printf '%s\n' "$ATTRIBUTION_SSH_KEY" > "$ssh_dir/key"
+          printf '%s\n' "$ATTRIBUTION_KNOWN_HOSTS" > "$ssh_dir/known_hosts"
+          timeout 60 ssh -C -T -i "$ssh_dir/key" -o IdentitiesOnly=yes -o BatchMode=yes \
+            -o ConnectTimeout=10 -o ServerAliveInterval=5 -o ServerAliveCountMax=3 \
+            -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$ssh_dir/known_hosts" \
+            novelflow-attribution@admin.novelflow.top > "$RUNNER_TEMP/novelflow-attribution.json"
+          test -s "$RUNNER_TEMP/novelflow-attribution.json"
+
+      - name: Run pipeline
+        env:
+          NOVELFLOW_REPO_DIR: ${{ github.workspace }}/dashboard
+          NOVELFLOW_ATTRIBUTION_FILE: ${{ runner.temp }}/novelflow-attribution.json
+          OIDC_USERNAME: ${{ secrets.OIDC_USERNAME }}
+          OIDC_PASSWORD: ${{ secrets.OIDC_PASSWORD }}
+        run: >-
+          python pipeline_unified_push.py
+          ${{ (github.event_name == 'schedule' && vars.NOVELFLOW_SCHEDULE_ENABLED == 'true') && '--push' || (github.event_name == 'workflow_dispatch' && inputs.push && '--push' || '--no-push') }}
+          ${{ ((github.event_name == 'schedule' && github.event.schedule == '47 4 * * *') || (github.event_name == 'workflow_dispatch' && inputs.backfill)) && '--backfill' || '' }}

@@ -1,0 +1,14 @@
+{
+  "income-ledger.js": "fc12a5ed80905ee6c14f77698d68646bc48a3557d3fb7970d110b5e326063c31",
+  "commission-policy.js": "a75d481b6cb07503d613c185125742059c1df2a5d592abacd9c5910657a7ee03",
+  "promoter-resolution.js": "c456ef65ef46e47264362c04414b2a6ff4ace812308a0b4a1318d968ea19a74d",
+  "promoter-access.js": "c5b5499fd1cbc8fe2ba8ea6c12d1eab6117b475221ddb7c591e5ec60d4d8c9ea",
+  "income-source-aliases.js": "a2f8d109613335cb5ef69d518fc1c6d0f763e9aeb6d6538738bc4fb6ac8194c2",
+  "recovered-income.js": "1f2097e13bf1952a92a65c9445dba2b243b09d23a4d700be02cede3daa5a5195",
+  "reviewed-attribution.js": "b1df365a4ed737d3b9d51f430c538fb5fc33a8245a7d42ab8001b84ea19d74bd",
+  "reviewed-attribution.json": "e2cd5f373bac5bec70cc682ec0bd7ae7bd2143c61c5cd52fa4297ed4612969da",
+  "wallet-identity.js": "4225fbd6be6d0225df0e8a46a3ed009edcbfad679d4a39fdded02f7a18deddb0",
+  "identity.js": "bebe87cbaccdef4559eb6b53946ba7352398efec9afe9d7964750a872641b640",
+  "user-data-lock.js": "f22d09e66f397247916501bb4ead073fc2d175cdabc848a10935970b32e98e50",
+  "income-source-owners.js": "1fae05fbe72e9407d4bba6be37e4210b45111dbb4c7e25fdb39a72aeaee886ed"
+}

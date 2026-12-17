@@ -1,0 +1,18 @@
+{
+  "name": "novelflow-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "check": "node scripts/check-syntax.js && node --test tests/book-covers.test.js tests/password.test.js tests/jwt.test.js tests/sync.test.js tests/auth-endpoints.test.js tests/ac-access.test.js tests/ac-config.test.js tests/user-data-endpoint.test.js tests/stats-links.test.js tests/daily-book-performance.test.js tests/stats-aggregation.test.js tests/redis-values.test.js tests/books-detail.test.js tests/equity-code.test.js tests/confirm-retry-lock.test.js tests/oidc-token.test.js tests/homepage-quality.test.js tests/trending-books.test.js tests/reels-media.test.js tests/reward-state-integrity.test.js tests/rewards-integrity.test.js tests/commission-policy.test.js tests/admin-balance-migration.test.js tests/activity-rewards.test.js tests/signup-outbox.test.js tests/vip-fulfillment.test.js tests/member-insights.test.js tests/member-insights-frontend.test.js tests/activity-frontend.test.js tests/deployment-exposure.test.js tests/api-security-boundaries.test.js tests/abuse-controls.test.js tests/frontend-security-hardening.test.js tests/oauth-security.test.js tests/wallet-alias-withdrawals.test.js tests/income-source-owners.test.js tests/income-source-consumers.test.js tests/legacy-promoter-recovery.test.js tests/runtime-promoter-protection.test.js tests/social-performance-rankings-public.test.js tests/streak-reward-frontend.test.js tests/spanish-critical-flows.test.js tests/user-facing-identity-compat.test.js tests/qr-promotion.test.js tests/recovered-income.test.js tests/feature-flags.test.js tests/reviewed-attribution.test.js tests/income-ledger.test.js tests/runtime-http.test.js tests/wallet-alias-batching.test.js",
+    "start": "node runtime/server.cjs"
+  },
+  "dependencies": {
+    "@upstash/redis": "^1.40.0",
+    "@vercel/blob": "^2.8.2",
+    "qrcode": "^1.5.4"
+  },
+  "overrides": {
+    "undici": "6.29.1",
+    "zod": "4.6.7"
+  }
+}

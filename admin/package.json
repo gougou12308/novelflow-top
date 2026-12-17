@@ -1,0 +1,9 @@
+{
+  "name": "novelflow-admin",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "check": "node scripts/check-syntax.js && node --test tests/stats-links.test.js tests/auth-rotation.test.js tests/admin-withdrawals.test.js tests/admin-health.test.js tests/commission-policy.test.js tests/admin-user-wallet.test.js tests/admin-earnings-display.test.js tests/dashboard-data.test.js tests/admin-registrations.test.js tests/wallet-policy.test.js tests/unified-income.test.js tests/runtime-http.test.js tests/wallet-alias-batching.test.js",
+    "start": "node runtime/server.cjs"
+  }
+}

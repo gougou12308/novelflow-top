@@ -1,0 +1,255 @@
+{
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "novelflow-dashboard.vercel.app" }],
+      "destination": "https://novelflow.top/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "dashboard.beidou.win" }],
+      "destination": "https://novelflow.top/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "promo.novelflow.top" }],
+      "destination": "https://novelflow.top/:path*",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/app-v2-v3",
+      "destination": "/"
+    },
+    {
+      "source": "/app-v2",
+      "destination": "/"
+    },
+    {
+      "source": "/app-v2.html",
+      "destination": "/"
+    },
+    {
+      "source": "/app-v2-v3.html",
+      "destination": "/"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "private, no-store"
+        }
+      ]
+    },
+    {
+      "source": "/",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "X-XSS-Protection",
+          "value": "1; mode=block"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=31536000; includeSubDomains"
+        }
+      ]
+    }
+  ],
+  "functions": {
+    "api/submit.js": {
+      "memory": 256,
+      "maxDuration": 30
+    },
+    "api/submissions.js": {
+      "memory": 256,
+      "maxDuration": 10
+    },
+    "api/confirm.js": {
+      "memory": 512,
+      "maxDuration": 30
+    },
+    "api/my-stats.js": {
+      "memory": 512,
+      "maxDuration": 30
+    },
+    "api/auth/callback.js": {
+      "memory": 256,
+      "maxDuration": 10
+    },
+    "api/auth/me.js": {
+      "memory": 128,
+      "maxDuration": 10
+    },
+    "api/auth/logout.js": {
+      "memory": 128,
+      "maxDuration": 5
+    },
+    "api/ac-refresh.js": {
+      "memory": 256,
+      "maxDuration": 15
+    },
+    "api/ac-create.js": {
+      "memory": 512,
+      "maxDuration": 30
+    },
+    "api/ac-list.js": {
+      "memory": 256,
+      "maxDuration": 10
+    },
+    "api/ac-result.js": {
+      "memory": 256,
+      "maxDuration": 10
+    },
+    "api/ac-interrupt.js": {
+      "memory": 256,
+      "maxDuration": 10
+    },
+    "api/ac-retry.js": {
+      "memory": 256,
+      "maxDuration": 10
+    },
+    "api/ac-health.js": {
+      "memory": 128,
+      "maxDuration": 5
+    },
+    "api/trending-books.js": {
+      "memory": 256,
+      "maxDuration": 15
+    },
+    "api/social-store.js": {
+      "memory": 256,
+      "maxDuration": 30
+    },
+    "api/social-performance-rankings.js": {
+      "memory": 512,
+      "maxDuration": 30
+    },
+    "api/update-stats.js": {
+      "memory": 512,
+      "maxDuration": 30
+    },
+    "api/ac-upload.js": {
+      "memory": 256,
+      "maxDuration": 15
+    },
+    "api/ac-kv.js": {
+      "memory": 256,
+      "maxDuration": 30
+    },
+    "api/auth/discord-activity.js": {
+      "memory": 256,
+      "maxDuration": 30
+    },
+    "api/auth/login.js": {
+      "memory": 256,
+      "maxDuration": 30
+    },
+    "api/auth/refresh.js": {
+      "memory": 256,
+      "maxDuration": 30
+    },
+    "api/auth/register.js": {
+      "memory": 256,
+      "maxDuration": 30
+    },
+    "api/auth/set-password.js": {
+      "memory": 256,
+      "maxDuration": 30
+    },
+    "api/books/detail.js": {
+      "memory": 256,
+      "maxDuration": 30
+    },
+    "api/books/search.js": {
+      "memory": 256,
+      "maxDuration": 30
+    },
+    "api/claim-links.js": {
+      "memory": 256,
+      "maxDuration": 30
+    },
+    "api/per-link-stats.js": {
+      "memory": 256,
+      "maxDuration": 30
+    },
+    "api/refresh-tokens.js": {
+      "memory": 256,
+      "maxDuration": 30
+    },
+    "api/rewards.js": {
+      "memory": 256,
+      "maxDuration": 30
+    },
+    "api/equity-code.js": {
+      "memory": 256,
+      "maxDuration": 30
+    },
+    "api/user-data.js": {
+      "memory": 256,
+      "maxDuration": 30
+    },
+    "api/vip-fulfillment.js": {
+      "memory": 256,
+      "maxDuration": 30
+    },
+    "api/withdrawals.js": {
+      "memory": 256,
+      "maxDuration": 30
+    },
+    "api/activity-rewards.js": {
+      "memory": 256,
+      "maxDuration": 30
+    },
+    "api/admin-balance-migration.js": {
+      "memory": 256,
+      "maxDuration": 30
+    },
+    "api/xmp-materials.js": {
+      "memory": 256,
+      "maxDuration": 30
+    }
+  },
+  "framework": null,
+  "crons": [
+    {
+      "path": "/api/vip-fulfillment",
+      "schedule": "*/5 * * * *"
+    },
+    {
+      "path": "/api/trending-books?mode=refresh&limit=50",
+      "schedule": "0 0 * * 1"
+    }
+  ]
+}

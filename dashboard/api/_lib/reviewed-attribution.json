@@ -1,0 +1,28 @@
+{
+  "sample_owner_1": {
+    "display_name": "SAMPLE_OWNER_1",
+    "history_from": "2026-02-01",
+    "source": "Offline fixture",
+    "assets": [
+      {
+        "linkId": "feed00000000000000000001",
+        "code": "71001",
+        "bookId": "beef00000000000000000001",
+        "bookName": "Demo Book 1"
+      }
+    ]
+  },
+  "sample_owner_2": {
+    "display_name": "SAMPLE_OWNER_2",
+    "history_from": "2026-02-01",
+    "source": "Offline fixture",
+    "assets": [
+      {
+        "linkId": "feed00000000000000000002",
+        "code": "71002",
+        "bookId": "beef00000000000000000002",
+        "bookName": "Demo Book 2"
+      }
+    ]
+  }
+}

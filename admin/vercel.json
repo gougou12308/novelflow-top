@@ -1,0 +1,119 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "/api/:path*"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "private, no-store"
+        }
+      ]
+    },
+    {
+      "source": "/",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=31536000; includeSubDomains"
+        }
+      ]
+    }
+  ],
+  "functions": {
+    "api/admin-all-stats.js": {
+      "memory": 256,
+      "maxDuration": 30
+    },
+    "api/admin-adjustments.js": {
+      "memory": 256,
+      "maxDuration": 30
+    },
+    "api/admin-bulk-assign.js": {
+      "memory": 256,
+      "maxDuration": 30
+    },
+    "api/admin-kv-dump.js": {
+      "memory": 256,
+      "maxDuration": 30
+    },
+    "api/admin-login.js": {
+      "memory": 256,
+      "maxDuration": 30
+    },
+    "api/admin-monitoring.js": {
+      "memory": 256,
+      "maxDuration": 30
+    },
+    "api/admin-my-stats.js": {
+      "memory": 256,
+      "maxDuration": 30
+    },
+    "api/admin-retry-pending.js": {
+      "memory": 256,
+      "maxDuration": 30
+    },
+    "api/admin-user-wallet.js": {
+      "memory": 256,
+      "maxDuration": 30
+    },
+    "api/admin-reset-password.js": {
+      "memory": 256,
+      "maxDuration": 30
+    },
+    "api/admin-user-reward-state.js": {
+      "memory": 256,
+      "maxDuration": 30
+    },
+    "api/admin-restore-promotion-assets.js": {
+      "memory": 256,
+      "maxDuration": 30
+    },
+    "api/admin-remove-promotion-assets.js": {
+      "memory": 256,
+      "maxDuration": 30
+    },
+    "api/admin-equity-codes.js": {
+      "memory": 256,
+      "maxDuration": 30
+    },
+    "api/admin-registrations.js": {
+      "memory": 256,
+      "maxDuration": 30
+    },
+    "api/admin-withdrawals.js": {
+      "memory": 256,
+      "maxDuration": 30
+    }
+  }
+}
