@@ -19,7 +19,7 @@ for (const [name,digest] of Object.entries(require('../admin/api/_lib/dashboard-
   }
 }
 for (const doc of [...tracked].filter(p=>p.endsWith('.md'))) {
-  for (const [,target] of readFileSync(doc,'utf8').matchAll(/\]\(([^)#\s]+)/g)) {
+  for (const [,target] of readFileSync(doc,'utf8').matchAll(/(?:\]\(|\b(?:href|src|srcset)=")([^)#\s"]+)/g)) {
     if (/^https?:/.test(target)) continue;
     const path = require('node:path').join(require('node:path').dirname(doc), target);
     assert.ok(existsSync(path) && (tracked.has(path) || [...tracked].some(p=>p.startsWith(path+'/'))),path);

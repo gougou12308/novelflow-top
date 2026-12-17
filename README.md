@@ -1,44 +1,31 @@
-# NovelFlow · 小说分销平台
+<p align="center">
+  <img src="docs/assets/novelflow.png" width="100%" alt="NovelFlow · 小说分销与收益结算">
+</p>
 
-推广者在独立站选书，拿到自己的短链和推广码。读者通过这些入口进入 NovelFlow 后，系统根据归因报表计算推广者的分成。推广者可以按书查收益、申请提现，运营可以追溯每笔收入的来源。
+<p align="center">
+  <strong>一本书，两个推广入口，一份能对得上的账。</strong>
+</p>
 
-**这份仓库记录了 novelflow.top 实际跑过的业务。** 2026 年 12 月 17 日核对时，主站可以选书、查看历史链接和收益、申请提现。新建推广链接、推广码、二维码和视频生成仍然关闭。
+<p align="center">
+  <a href="#快速开始">快速开始</a>　·　<a href="docs/flow.md">业务流程</a>　·　<a href="#源码导览">源码导览</a>　·　<a href="docs/baseline.md">版本说明</a>
+</p>
 
-[看一笔收入怎么算](#一笔收入怎么算) · [运行示例](#运行示例) · [查业务流程和代码](docs/flow.md) · [核对版本来源](docs/baseline.md)
+NovelFlow 是一套面向海外小说推广者的 CPS 分销系统。推广者在独立站选书，用短链（Link）或推广码（Code）分享给读者。读者在 App 内付费后，系统按北斗报表核算分成。推广者能按书查收益，运营能从提现申请追溯到每天的归因明细。
 
-## 从选书到提现
+## 一笔收入如何结算
 
-```mermaid
-flowchart LR
-    A[推广者选书] --> B[书城分配 Link 和 Code]
-    B --> C[记录推广者和书籍]
-    B --> D[读者进入 App]
-    D --> E[北斗归因日报]
-    C --> F[按日期、渠道和标识匹配]
-    E --> F
-    F --> G[计算每日分成]
-    G --> H[推广者查收益并申请提现]
-    H --> I[运营审核]
-```
+假设同一本书的短链带来 **8 美元**，推广码带来 **2 美元**。按 80% 分成，推广者赚到 8 美元。其中 3 美元正在提现审核，剩余 **5 美元**可用。
 
-上图展示发链开放时的流程。书城负责提供封面、书名和简介，阅读与付费发生在 App 内。推广者绑定 App 用户 ID 后可以领取对应的会员权益。**绑定 ID 解决的是奖励发给谁，Link 和 Code 解决的是推广收入算给谁。**
+<picture>
+  <source media="(max-width: 600px)" srcset="docs/assets/commission-mobile.png">
+  <img src="docs/assets/commission.png" width="100%" alt="模拟结算。Link 8 美元和 Code 2 美元合计 10 美元，推广者分得 8 美元，扣除审核中的 3 美元，余额为 5 美元。">
+</picture>
 
-## 一笔收入怎么算
+图中的数字来自[可运行的示例](scripts/demo.py)。它把两条模拟报表记录交给真实的归因和钱包代码，分别计算主站与后台的结果。任何一边算错，示例都会报错。
 
-假设同一天、同一本书的 Link 归因收入为 8 美元，Code 归因收入为 2 美元。这两项来自报表中不同的归因记录。示例账号适用 80% 分成，没有历史结转、奖励和人工调账。
+## 快速开始
 
-| 推广者看到的金额 | 计算方式 | 美元 |
-| --- | --- | ---: |
-| 归因收入 | 8 + 2 | 10.00 |
-| 推广分成 | 10 × 80% | 8.00 |
-| 审核中的提现 | 已申请，暂时冻结 | 3.00 |
-| **可用余额** | 8 − 3 | **5.00** |
-
-报表按北京时间默认查到昨天，后续收入可能补到较早的归因日期。因此，最近一次推广日期没变，累计分成也可能增加。老账号还要按各自的结转记录计算，不能直接把历史总收入乘以 80%。
-
-## 运行示例
-
-需要 Node.js 22 或 24、Python 3.12 和 Bash。在仓库根目录运行以下命令。示例使用模拟数据，无需生产账号，也不会发链、发奖或打款。
+用 Node.js 22 或 24、Python 3.12 和 Bash，在仓库根目录运行。无需生产账号或数据库。
 
 ```bash
 python3 -m venv .venv
@@ -47,25 +34,50 @@ python -m pip install -r automation/requirements.txt
 python scripts/demo.py
 ```
 
-示例会调用实际的归因汇总和钱包计算代码，分别核对主站与后台的结果。运行全部检查还需要安装主站依赖。
+预期输出
+
+```text
+模拟数据 · 同一本书 · Link $8.00 + Code $2.00
+归因收入 $10.00 → 推广者分成 $8.00 → 提现审核中 $3.00 → 可用余额 $5.00
+主站和管理后台计算结果一致。
+```
+
+<details>
+<summary><strong>运行完整测试</strong></summary>
+
+保持虚拟环境已激活，安装主站依赖后运行检查。
 
 ```bash
 npm --prefix dashboard ci --ignore-scripts --no-audit --no-fund
 bash scripts/check.sh
 ```
 
-## 从哪里读代码
+检查覆盖主站、管理后台、数据任务和上面的分成示例。普通克隆缺少私有历史快照，会跳过一项历史比对。[查看快照要求](docs/baseline.md#验证记录) · [查看最近的检查结果](https://github.com/gougou12308/novelflow-top/actions/workflows/check.yml)
 
-| 想了解的问题 | 入口 |
-| --- | --- |
-| 推广者怎么选书、绑定账号、查看已有链接？ | [主站](dashboard/index.html) · [书籍详情](dashboard/api/books/detail.js) · [账号绑定](dashboard/api/rewards.js) |
-| 怎么把书、推广者和短链对应起来？ | [分配 Code 和 Link](dashboard/api/confirm.js) · [主站开关](dashboard/runtime/server.cjs) |
-| 北斗数据迟到或历史数据变化怎么办？ | [拉取与回补](automation/unified_funnel_data.py) · [匹配和汇总](automation/pipeline_unified_push.py) |
-| 同一条记录会不会重复计佣？ | [收入归属和冲突检查](dashboard/api/_lib/income-ledger.js) · [分成与钱包](dashboard/api/_lib/commission-policy.js) |
-| 提现申请怎么审核？ | [用户申请](dashboard/api/withdrawals.js) · [运营审核](admin/api/admin-withdrawals.js) · [管理页面](admin/index.html) |
+</details>
 
-## 复用到新产品
+## 源码导览
 
-现有实现覆盖小说分销。接入短剧时，选剧、剧集落地和订单归因需要对接对应产品。各国充值面板、币种和退款规则也需要单独确定。建议先用一笔可追溯的测试订单，核对推广入口、归因金额、分成和提现四处的数字。
+| 模块 | 负责什么 | 关键代码 |
+| --- | --- | --- |
+| [推广者主站](dashboard/index.html) | 选书、绑定会员、管理短链和推广码 | [书城](dashboard/api/books/search.js) · [绑定](dashboard/api/rewards.js) · [发链](dashboard/api/confirm.js) |
+| [归因任务](automation) | 从北斗拉取日报，回补历史，匹配推广者 | [拉取](automation/unified_funnel_data.py) · [归属](automation/pipeline_unified_push.py) |
+| [收益账本](dashboard/api/_lib/income-ledger.js) | 核对重复归属，逐日计算佣金和余额 | [分成](dashboard/api/_lib/commission-policy.js) · [提现](dashboard/api/withdrawals.js) |
+| [管理后台](admin/index.html) | 追溯收入来源、核对钱包、审批提现 | [查账](admin/api/admin-user-wallet.js) · [审核](admin/api/admin-withdrawals.js) |
 
-本仓库用于内部交接和开发，提交只触发代码检查。线上部署和报表发布仍由原有系统负责。生产密钥、推广明细和钱包数据均不随仓库分发。
+## 三个容易算错的地方
+
+**同一本书，多人推广，收入归谁？**  
+书籍 ID 只能确定推广了哪本书。系统还要看渠道类型和对应的 Link ID 或 Code，找到当时的推广记录。两个账号同时认领同一入口时，账本标记冲突，等待核对。
+
+**没有新增读者，为什么上个月的收益还会变？**  
+北斗按首次归因日期汇总。老读者今天付费，收入可能记回上个月。原定时任务每两小时回看最近 90 天，每天再从 2026 年 2 月 1 日起回补历史。[查看对账步骤](docs/flow.md#遇到收益没动时)
+
+**为什么历史总收入乘以 80% 和余额对不上？**  
+分成按账号生效日期逐日计算，钱包还会计入历史结转、奖励和调整，再扣除已批准及审核中的提现。示例只演示新分成规则下的一天。
+
+---
+
+**版本范围**　这份源码基于 2026 年 12 月核对的线上版本。主站默认保留选书、旧链接、收益查询和提现，关闭新建链接、推广码、二维码和视频生成。仓库提交只运行检查，不部署到生产环境。
+
+[版本来源](docs/baseline.md) · [业务与对账](docs/flow.md) · [接入短剧前要确认的事项](docs/flow.md#复用到短剧分销)
